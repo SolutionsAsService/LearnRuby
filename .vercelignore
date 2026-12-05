@@ -1,0 +1,12 @@
+/node_modules/
+/app/
+/components/
+/lib/
+/content/
+/design/
+/tools/
+/src/
+/.next/
+/out/
+/public/
+/DESIGN-LOG.md

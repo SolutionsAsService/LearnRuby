@@ -1,0 +1,46 @@
+{
+  "name": "rubyforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RubyForge: a Ruby and Rails engineering workshop. Every lesson output is recorded from a real Ruby run.",
+  "scripts": {
+    "content": "node tools/build-content.mjs",
+    "tokens": "node tools/gen-tokens.mjs",
+    "palette": "node tools/check-palette.mjs",
+    "check": "node tools/check.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "ship": "node tools/ship.mjs",
+    "verify": "node tools/verify-site.mjs",
+    "all": "npm run tokens && npm run palette && npm run content && npm run check && npm run build && npm run ship && npm run verify"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@fontsource-variable/inter-tight": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@lezer/highlight": "^1.2.5",
+    "@ruby/3.3-wasm-wasi": "^2.10.1",
+    "@ruby/wasm-wasi": "^2.10.1",
+    "@types/d3-force": "^3.0.10",
+    "@types/d3-selection": "^3.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "d3-force": "^3.0.1",
+    "d3-selection": "^3.0.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0",
+    "shiki": "^4.6.0"
+  }
+}

@@ -1,0 +1,1935 @@
+[
+  {
+    "id": "ruby-runtime",
+    "title": "Ruby runtime and execution model",
+    "intro": "MRI turns source text into bytecode and runs it on a stack-based virtual machine called YARV. Everything the program touches lives on a managed heap, and a global VM lock decides which thread runs Ruby code at any moment.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "src",
+        "label": "Source file",
+        "sub": "app.rb, required files",
+        "kind": "store",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The Ruby text the interpreter is asked to run, either the main script or a file pulled in by require. Its purpose is to hold the program text that the parser consumes.",
+        "detail": "MRI reads the file as bytes and decodes it using the magic encoding comment (UTF-8 by default). Nothing is compiled ahead of time unless you use tools such as bootsnap or ISeq caching.",
+        "try": "puts __FILE__ == $0 ? \"main script\" : \"required file\"",
+        "lesson": "ruby-tooling"
+      },
+      {
+        "id": "parser",
+        "label": "Parser",
+        "sub": "parse.y builds the AST",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Turns characters into tokens and then into an abstract syntax tree. Syntax errors are reported here, before any line runs.",
+        "detail": "Ruby 3.3 uses the parse.y grammar by default; Prism became the default parser in Ruby 3.4. You can inspect the tree with RubyVM::AbstractSyntaxTree.",
+        "try": "ast = RubyVM::AbstractSyntaxTree.parse(\"1 + 2\")\nputs ast.type\nputs ast.children.last.type"
+      },
+      {
+        "id": "compiler",
+        "label": "Compiler",
+        "sub": "AST to YARV instructions",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Compiles the tree into instruction sequences (ISeqs), one per method, block, class body and the top level. Its purpose is to give the VM a compact, fast-to-execute form instead of walking the tree.",
+        "detail": "Each ISeq holds YARV instructions such as putobject, opt_plus and send, plus local-variable tables and catch tables for rescue and ensure. Peephole optimizations and specialised instructions like opt_plus are applied at this step.",
+        "try": "puts RubyVM::InstructionSequence.compile(\"a = 1; a + 2\").disasm",
+        "lesson": "performance"
+      },
+      {
+        "id": "vm",
+        "label": "YARV virtual machine",
+        "sub": "stack VM, control frames",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The interpreter loop that executes ISeqs. Each method or block call pushes a control frame with its own stack, locals and self.",
+        "detail": "YARV is a stack machine: instructions push and pop values on a per-thread VM stack. Method dispatch goes through inline caches on each call site so repeated sends avoid a full lookup.",
+        "try": "puts RubyVM::InstructionSequence.compile(\"def f(x) = x * 2; f(21)\").disasm.lines.grep(/send|opt_mult/).join"
+      },
+      {
+        "id": "loader",
+        "label": "require / load path",
+        "sub": "$LOAD_PATH, $LOADED_FEATURES",
+        "kind": "process",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Finds a file on the load path, runs it once, and records it so a second require is a no-op. Its purpose is to make code reuse across files and gems cheap and safe.",
+        "detail": "require resolves the feature name against $LOAD_PATH, evaluates the file at top level, and appends the absolute path to $LOADED_FEATURES. Rubygems and Bundler work by putting gem directories on that path.",
+        "try": "p $LOAD_PATH.first(1).size\np require(\"set\")\np $LOADED_FEATURES.any? { |f| f.end_with?(\"set.rb\") }"
+      },
+      {
+        "id": "icache",
+        "label": "Inline caches",
+        "sub": "method, constant, ivar shape",
+        "kind": "store",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Small caches stored next to bytecode that remember the result of a method lookup, constant lookup or instance-variable index. Their purpose is to make repeated calls and lookups much cheaper than a full search.",
+        "detail": "A call-site cache is valid while the class hierarchy and method tables it depended on are unchanged; redefining a method or including a module invalidates the affected entries. Since Ruby 3.2 instance variables are indexed through object shapes."
+      },
+      {
+        "id": "heap",
+        "label": "Object heap",
+        "sub": "pages of fixed-size slots",
+        "kind": "store",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Where every Ruby object lives. Allocation takes a free slot from a heap page; the garbage collector reclaims slots that are no longer reachable.",
+        "detail": "Heap pages are 64 KiB and are split into size pools of slot sizes (40, 80, 160, 320 and 640 bytes). Small values such as Integers, true, nil and static Symbols are immediates stored in the reference itself, with no heap slot.",
+        "try": "p 1.object_id == 1.object_id\np \"a\".object_id == \"a\".object_id\np GC.stat(:heap_live_slots) > 0",
+        "lesson": "garbage-collection"
+      },
+      {
+        "id": "gvl",
+        "label": "Global VM lock",
+        "sub": "one Ruby thread at a time",
+        "kind": "boundary",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "A lock that lets only one thread per Ractor execute Ruby code at a time, which keeps the VM and C extensions safe without fine-grained locks. Its purpose is to keep the VM's internal data structures consistent without per-object locks.",
+        "detail": "The running thread releases the lock when it blocks on IO, sleeps or waits, and a timer forces a switch about every 100 ms of CPU-bound work. So threads speed up IO-heavy programs but not pure-Ruby CPU work; use processes (or Ractors) for parallel CPU.",
+        "try": "t = Time.now\nthreads = 3.times.map { Thread.new { sleep 0.2 } }\nthreads.each(&:join)\nputs (Time.now - t) < 0.5",
+        "lesson": "threads"
+      },
+      {
+        "id": "cext",
+        "label": "C extensions",
+        "sub": "native gems, core classes",
+        "kind": "external",
+        "x": 786,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Compiled code that Ruby calls through its C API. String, Array and Hash are implemented this way, as are gems like nokogiri and pg.",
+        "detail": "A C method runs while it holds the GVL unless it explicitly releases it for blocking work. This is why a long native call can stall all other threads of the process.",
+        "try": "require \"etc\"\np Etc.respond_to?(:nprocessors)\np $LOADED_FEATURES.grep(/etc\\.(so|bundle)/).size >= 0"
+      },
+      {
+        "id": "os",
+        "label": "Operating system",
+        "sub": "threads, memory, IO",
+        "kind": "external",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Provides native threads, virtual memory, files and sockets that the VM builds on. Its purpose is to be the layer Ruby delegates to for anything outside the VM.",
+        "detail": "Each Ruby Thread is backed by a native OS thread. Blocking system calls are wrapped so the VM can release the GVL while the OS waits."
+      }
+    ],
+    "edges": [
+      {
+        "from": "src",
+        "to": "parser",
+        "label": "tokens"
+      },
+      {
+        "from": "parser",
+        "to": "compiler",
+        "label": "AST"
+      },
+      {
+        "from": "compiler",
+        "to": "vm",
+        "label": "ISeq"
+      },
+      {
+        "from": "loader",
+        "to": "src",
+        "label": "finds files"
+      },
+      {
+        "from": "vm",
+        "to": "icache",
+        "label": "fills / reads"
+      },
+      {
+        "from": "vm",
+        "to": "heap",
+        "label": "allocates"
+      },
+      {
+        "from": "vm",
+        "to": "gvl",
+        "label": "holds"
+      },
+      {
+        "from": "gvl",
+        "to": "cext",
+        "label": "calls"
+      },
+      {
+        "from": "gvl",
+        "to": "os",
+        "label": "native threads",
+        "dashed": true
+      },
+      {
+        "from": "cext",
+        "to": "heap",
+        "label": "creates objects"
+      }
+    ],
+    "notes": [
+      "Ruby 3.3 has no ahead-of-time compiler: bytecode is produced on every start, which is why large apps use Bootsnap to cache it.",
+      "Threads and the GVL: IO-bound work scales with threads, CPU-bound work scales with processes.",
+      "ruby --dump=insns file.rb prints the bytecode MRI will run."
+    ]
+  },
+  {
+    "id": "mri-yjit",
+    "title": "MRI and YJIT",
+    "intro": "MRI normally interprets YARV bytecode one instruction at a time. YJIT is a just-in-time compiler built into MRI that turns hot methods into machine code and falls back to the interpreter whenever its assumptions break.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "src",
+        "label": "Ruby source",
+        "sub": "methods and blocks",
+        "kind": "store",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Your program, compiled to YARV bytecode like any other MRI run. Its role is to be the input that MRI compiles whether or not YJIT is on.",
+        "detail": "YJIT does not read source text. It starts from the same instruction sequences the interpreter already has."
+      },
+      {
+        "id": "iseq",
+        "label": "YARV bytecode",
+        "sub": "instruction sequences",
+        "kind": "store",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The portable representation of each method and block that both the interpreter and YJIT work from. Its purpose is to let execution move freely between interpreter and compiled code.",
+        "detail": "Bytecode stays in memory even after YJIT compiles a method, because execution can drop back to it at any time.",
+        "try": "puts RubyVM::InstructionSequence.of(method(:puts)).inspect rescue puts \"C method, no ISeq\""
+      },
+      {
+        "id": "interp",
+        "label": "Interpreter",
+        "sub": "one instruction at a time",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The default execution engine. It is always available and handles anything YJIT does not compile.",
+        "detail": "Every program starts here. A method keeps running in the interpreter until it has been called often enough to be worth compiling.",
+        "lesson": "performance"
+      },
+      {
+        "id": "flag",
+        "label": "Enable YJIT",
+        "sub": "--yjit or RUBY_YJIT_ENABLE=1",
+        "kind": "external",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "YJIT is off by default. Turn it on with the --yjit flag, the RUBY_YJIT_ENABLE=1 environment variable, or RubyVM::YJIT.enable at run time (Ruby 3.3).",
+        "detail": "It also requires a Ruby built with YJIT support, which needs a Rust toolchain at build time; official Docker images and most distributions include it. Check with RubyVM::YJIT.enabled?.",
+        "try": "if defined?(RubyVM::YJIT)\n  puts \"YJIT built in, enabled: #{RubyVM::YJIT.enabled?}\"\nelse\n  puts \"This Ruby was built without YJIT\"\nend"
+      },
+      {
+        "id": "counter",
+        "label": "Call counters",
+        "sub": "find hot methods",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Counts how many times each method or block runs and flags the ones that cross a threshold. Their purpose is to spend compile effort only where it pays off.",
+        "detail": "Only code that runs repeatedly gets compiled, which keeps warm-up cost and memory low. The threshold can be tuned with --yjit-call-threshold."
+      },
+      {
+        "id": "yjit",
+        "label": "YJIT compiler",
+        "sub": "lazy basic block versioning",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Compiles bytecode of hot methods into native machine code. It is written in Rust and lives inside the ruby binary.",
+        "detail": "It compiles lazily one basic block at a time, using the types seen at run time to emit specialised code. Types that change produce additional versions of a block, up to a limit.",
+        "lesson": "performance"
+      },
+      {
+        "id": "code",
+        "label": "Machine code",
+        "sub": "executable memory region",
+        "kind": "store",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The compiled output, kept in a fixed-size region of executable memory. Its purpose is to hold what the CPU can execute directly instead of going through the interpreter loop.",
+        "detail": "The size is capped (--yjit-exec-mem-size). When it fills up, YJIT stops compiling new code rather than growing without bound."
+      },
+      {
+        "id": "exit",
+        "label": "Side exits",
+        "sub": "guard fails, back to VM",
+        "kind": "boundary",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Compiled code is full of guards such as a type check or a class check. If one fails, execution jumps back into the interpreter at the same point.",
+        "detail": "Correctness never depends on YJIT being right about types, only on the guards. Frequent side exits slow a program down; --yjit-stats counts them."
+      },
+      {
+        "id": "inval",
+        "label": "Invalidation",
+        "sub": "redefinition voids code",
+        "kind": "process",
+        "x": 24,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "When a method is redefined, a constant changes or a module is included, YJIT discards or patches the code that relied on the old state. Its purpose is to keep compiled code correct when the program changes the rules.",
+        "detail": "This is why monkey patching hot methods at run time, or heavy use of define_method on the fly, can erase YJIT's gains."
+      },
+      {
+        "id": "stats",
+        "label": "Runtime stats",
+        "sub": "RubyVM::YJIT.runtime_stats",
+        "kind": "external",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Counters on compiled code, side exits and memory use, to check whether YJIT is helping. Their purpose is to let you verify the speed-up instead of assuming it.",
+        "detail": "Detailed counters need a run with --yjit-stats; basic ones are available with runtime_stats on a YJIT-enabled Ruby.",
+        "try": "if defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?\n  p RubyVM::YJIT.runtime_stats.keys.first(3)\nelse\n  puts \"YJIT not enabled in this run\"\nend"
+      }
+    ],
+    "edges": [
+      {
+        "from": "src",
+        "to": "iseq",
+        "label": "compile"
+      },
+      {
+        "from": "iseq",
+        "to": "interp",
+        "label": "runs"
+      },
+      {
+        "from": "flag",
+        "to": "yjit",
+        "label": "switches on",
+        "dashed": true
+      },
+      {
+        "from": "interp",
+        "to": "counter",
+        "label": "counts calls"
+      },
+      {
+        "from": "counter",
+        "to": "yjit",
+        "label": "hot method"
+      },
+      {
+        "from": "yjit",
+        "to": "code",
+        "label": "emits"
+      },
+      {
+        "from": "code",
+        "to": "exit",
+        "label": "guard fails"
+      },
+      {
+        "from": "exit",
+        "to": "interp",
+        "label": "resume"
+      },
+      {
+        "from": "inval",
+        "to": "code",
+        "label": "discards"
+      },
+      {
+        "from": "counter",
+        "to": "stats",
+        "label": "reports",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "YJIT is an optimisation, not a different Ruby: the same program gives the same results with it on or off.",
+      "Expect the biggest wins on large Rails apps that spend time in Ruby code rather than waiting on the database.",
+      "YJIT costs some extra memory for the code region and metadata; measure before and after."
+    ]
+  },
+  {
+    "id": "garbage-collection",
+    "title": "Garbage collection",
+    "intro": "MRI's collector is generational, with incremental marking and lazy sweeping. Most objects die young, so a quick minor collection handles them and full collections are rarer.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "alloc",
+        "label": "Allocation",
+        "sub": "Object.new, literals",
+        "kind": "process",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Every new object takes a free slot from a heap page. Allocation is cheap when free slots exist.",
+        "detail": "When no free slot is left in the heap, the VM runs a garbage collection or adds pages. Allocation counts and memory growth are tracked in GC.stat.",
+        "try": "before = GC.stat(:total_allocated_objects)\n100.times { Object.new }\nputs GC.stat(:total_allocated_objects) - before >= 100",
+        "lesson": "garbage-collection"
+      },
+      {
+        "id": "heap",
+        "label": "Heap pages",
+        "sub": "slots in size pools",
+        "kind": "store",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Memory arranged in 64 KiB pages of equal-sized slots. Each slot holds an object header and its fields.",
+        "detail": "Objects too large for a slot keep their payload (long string bytes, big array contents) in malloc memory, referenced from the slot. Free slots are chained in a free list per page.",
+        "try": "p GC.stat.values_at(:heap_allocated_pages, :heap_live_slots).all? { |n| n > 0 }"
+      },
+      {
+        "id": "young",
+        "label": "Young objects",
+        "sub": "age 0 to 2 collections",
+        "kind": "store",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Newly created objects. Most are short-lived: request-scoped strings, arrays and temporary hashes.",
+        "detail": "An object's age counts how many collections it has survived. This is the generation that a minor collection examines."
+      },
+      {
+        "id": "old",
+        "label": "Old objects",
+        "sub": "survived 3 collections",
+        "kind": "store",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Objects promoted after surviving several collections. Long-lived data such as loaded constants, caches and class definitions ends up here.",
+        "detail": "Old objects are skipped by minor collections and only examined by a major (full) collection."
+      },
+      {
+        "id": "minor",
+        "label": "Minor GC",
+        "sub": "marks young objects only",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The frequent, quick collection that looks at young objects and the old objects that point to them. Its purpose is to reclaim short-lived garbage with a short pause.",
+        "detail": "It is triggered when free slots run out. Survivors age; those that survive enough collections are promoted to old.",
+        "try": "before = GC.count\nGC.start(full_mark: false)\nputs GC.count > before\np GC.stat(:minor_gc_count) >= 1"
+      },
+      {
+        "id": "major",
+        "label": "Major GC",
+        "sub": "marks the whole heap",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A full collection. Runs when old-object counts or malloc growth cross limits, or when you call GC.start.",
+        "detail": "It is more expensive, so it is spread out with incremental marking: the mark phase is split into slices interleaved with Ruby code to avoid one long pause.",
+        "try": "GC.start\np GC.stat(:major_gc_count) >= 1"
+      },
+      {
+        "id": "wb",
+        "label": "Write barrier",
+        "sub": "tracks old to young pointers",
+        "kind": "boundary",
+        "x": 24,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "A hook run when code stores a reference into an object. If an old object now points to a young one, it is recorded.",
+        "detail": "Without it a minor collection would have to scan the whole heap to find such pointers. C extensions must call the barrier correctly or objects can be freed early."
+      },
+      {
+        "id": "remember",
+        "label": "Remembered set",
+        "sub": "old objects with young refs",
+        "kind": "store",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The list of old objects that hold references to young ones. Minor collections use it as extra roots.",
+        "detail": "Entries are cleared once the referenced objects are promoted or die."
+      },
+      {
+        "id": "sweep",
+        "label": "Lazy sweep",
+        "sub": "frees dead slots lazily",
+        "kind": "process",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "After marking, unmarked slots are returned to the free list. Sweeping is done page by page as allocation needs space.",
+        "detail": "This spreads the cost across allocations instead of one pause. Heap pages with only free slots can be released back to the OS."
+      },
+      {
+        "id": "compact",
+        "label": "Compaction",
+        "sub": "GC.compact moves objects",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Optional step that moves live objects together to reduce fragmentation and memory use. Its purpose is to keep long-running processes from wasting memory on gaps between live objects.",
+        "detail": "It can be triggered with GC.compact, and the VM updates references to moved objects. C extensions that store raw pointers must pin objects so they are not moved.",
+        "try": "GC.compact if GC.respond_to?(:compact) && GC.respond_to?(:verify_compaction_references)\nputs \"done\""
+      }
+    ],
+    "edges": [
+      {
+        "from": "alloc",
+        "to": "heap",
+        "label": "takes slot"
+      },
+      {
+        "from": "heap",
+        "to": "young",
+        "label": "new object"
+      },
+      {
+        "from": "young",
+        "to": "old",
+        "label": "promoted"
+      },
+      {
+        "from": "young",
+        "to": "minor",
+        "label": "scanned by"
+      },
+      {
+        "from": "old",
+        "to": "major",
+        "label": "scanned by"
+      },
+      {
+        "from": "wb",
+        "to": "remember",
+        "label": "records"
+      },
+      {
+        "from": "remember",
+        "to": "minor",
+        "label": "extra roots"
+      },
+      {
+        "from": "major",
+        "to": "sweep",
+        "label": "then"
+      },
+      {
+        "from": "major",
+        "to": "compact",
+        "label": "optional",
+        "dashed": true
+      },
+      {
+        "from": "minor",
+        "to": "sweep",
+        "label": "then"
+      }
+    ],
+    "notes": [
+      "Reduce garbage by allocating less in hot paths, not by calling GC.start.",
+      "Tuning knobs are environment variables such as RUBY_GC_HEAP_INIT_SLOTS and RUBY_GC_MALLOC_LIMIT; test any change under realistic load.",
+      "Memory that the process holds is not always live objects: fragmentation and the allocator also matter."
+    ]
+  },
+  {
+    "id": "object-model",
+    "title": "Object model",
+    "intro": "Every Ruby value is an object, and every object points to a class. Method calls walk the chain of classes and modules called the ancestors list until a matching method is found.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "obj",
+        "label": "An instance",
+        "sub": "Foo.new",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A concrete object holding instance variables. It has no methods of its own unless you define singleton methods.",
+        "detail": "The object stores its ivars and a link to its class. Ruby 3.2+ stores ivars using shapes so objects of the same class share layout information.",
+        "try": "class Foo; def initialize; @a = 1; end; end\no = Foo.new\np o.instance_variables\np o.class"
+      },
+      {
+        "id": "single",
+        "label": "Singleton class",
+        "sub": "def obj.method",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A hidden class for just one object. Methods defined with def obj.x or class << obj live here.",
+        "detail": "The lookup checks the singleton class first. Class methods are really singleton methods of the class object.",
+        "try": "o = Object.new\ndef o.hi = \"hi\"\np o.singleton_methods\np o.singleton_class.instance_methods(false)",
+        "lesson": "metaprogramming"
+      },
+      {
+        "id": "prepend",
+        "label": "Prepended module",
+        "sub": "prepend M",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A module inserted before the class in the lookup chain, so its methods wrap the class's own. Its purpose is to decorate or wrap behaviour without editing the class.",
+        "detail": "Used for decorating methods, since super inside the module reaches the original implementation.",
+        "try": "module Loud; def hi = super.upcase; end\nclass A; def hi = \"hi\"; prepend Loud; end\np A.ancestors.first(2)\np A.new.hi",
+        "lesson": "mixins"
+      },
+      {
+        "id": "klass",
+        "label": "Class",
+        "sub": "Foo",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The object that defines instance methods and constants. It is itself an instance of Class.",
+        "detail": "Method definitions live in the class's method table. Foo.class is Class, and Class inherits from Module.",
+        "try": "class Foo; end\np Foo.class\np Class.superclass\np Module.superclass",
+        "lesson": "classes-modules"
+      },
+      {
+        "id": "incl",
+        "label": "Included module",
+        "sub": "include M",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A module placed after the class in the chain, which allows reuse without inheritance. Its purpose is to share behaviour between unrelated classes.",
+        "detail": "include adds the module to the ancestors; the last included module is searched first. Module methods are not copied.",
+        "try": "module M; def x = 1; end\nclass Foo; include M; end\np Foo.ancestors.first(3)",
+        "lesson": "mixins"
+      },
+      {
+        "id": "super",
+        "label": "Superclass",
+        "sub": "Object (default)",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The next class up. Every class has one except BasicObject.",
+        "detail": "Foo's lookup falls through to its superclass if no method is found, then that class's modules, and so on.",
+        "try": "p Integer.ancestors.take(4)"
+      },
+      {
+        "id": "kernel",
+        "label": "Kernel",
+        "sub": "puts, require, raise",
+        "kind": "process",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "A module included into Object that supplies functions like puts, require and Integer(). Its purpose is to provide the global helper functions every object can call.",
+        "detail": "Because Object includes Kernel, these methods are available everywhere as private instance methods."
+      },
+      {
+        "id": "basic",
+        "label": "BasicObject",
+        "sub": "root of the hierarchy",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The minimal root class with almost no methods, such as instance_eval, __send__ and ==. Its purpose is to be a clean base for objects that need a blank slate.",
+        "detail": "Used for proxies and DSLs that must not inherit Object's methods.",
+        "try": "p Object.superclass\np BasicObject.superclass\np BasicObject.instance_methods.sort.first(5)"
+      },
+      {
+        "id": "mm",
+        "label": "method_missing",
+        "sub": "called when no method found",
+        "kind": "boundary",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "If the chain has no matching method, Ruby calls method_missing on the receiver with the name and arguments. Its purpose is to support dynamic interfaces such as proxies and attribute-style access.",
+        "detail": "BasicObject's version raises NoMethodError. Overriding it enables dynamic dispatch, and you should also define respond_to_missing?.",
+        "try": "class G; def method_missing(n,*a) = n.to_s.start_with?(\"get_\") ? n.to_s.sub(\"get_\",\"\") : super; def respond_to_missing?(n,p=false) = n.to_s.start_with?(\"get_\") || super; end\np G.new.get_name\np G.new.respond_to?(:get_x)",
+        "lesson": "metaprogramming"
+      }
+    ],
+    "edges": [
+      {
+        "from": "obj",
+        "to": "single",
+        "label": "checked first"
+      },
+      {
+        "from": "single",
+        "to": "prepend",
+        "label": "then"
+      },
+      {
+        "from": "prepend",
+        "to": "klass",
+        "label": "then"
+      },
+      {
+        "from": "klass",
+        "to": "incl",
+        "label": "then"
+      },
+      {
+        "from": "incl",
+        "to": "super",
+        "label": "then"
+      },
+      {
+        "from": "super",
+        "to": "kernel",
+        "label": "includes"
+      },
+      {
+        "from": "super",
+        "to": "basic",
+        "label": "inherits"
+      },
+      {
+        "from": "basic",
+        "to": "mm",
+        "label": "defines default"
+      }
+    ],
+    "notes": [
+      "Lookup order is: singleton class, prepended modules, the class, included modules (last included first), then the superclass and its chain.",
+      "Use ancestors and method(:name).owner to see where a method actually comes from.",
+      "Everything is an object: classes and modules are instances of Class and Module."
+    ]
+  },
+  {
+    "id": "rails-request-lifecycle",
+    "title": "Rails request lifecycle",
+    "intro": "A Rails request enters through a Rack web server, passes down a stack of middleware, and is matched by the router to a controller action. The response then travels back up the same stack to the client.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "client",
+        "label": "Client",
+        "sub": "browser or API consumer",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Sends an HTTP request such as GET /posts/7. It is the source of the request and the destination of the response.",
+        "detail": "Everything that follows is a function from that request to a response."
+      },
+      {
+        "id": "server",
+        "label": "Rack server",
+        "sub": "Puma: threads and workers",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A web server that parses HTTP and calls the Rack application. Rails ships with Puma as its default server.",
+        "detail": "Rack's contract is that an app responds to call(env) and returns [status, headers, body]. Puma runs a pool of threads inside each worker process, and workers are separate forked processes.",
+        "try": "app = ->(env) { [200, {\"content-type\" => \"text/plain\"}, [\"hello\"]] }\nstatus, headers, body = app.call({})\np [status, body.first]",
+        "lesson": "mvc-architecture"
+      },
+      {
+        "id": "mw",
+        "label": "Middleware stack",
+        "sub": "ActionDispatch, Rack::*",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A chain of Rack apps wrapped around the Rails app. Each can act before and after the rest of the chain.",
+        "detail": "Rails' default stack includes things like Rack::Runtime, ActionDispatch::RequestId, Cookies, Session and Flash, and ShowExceptions. Custom middleware is added with config.middleware.use. Each layer calls the next one and may modify the response on the way back.",
+        "try": "require \"rack\"\napp = Rack::Builder.new { use Rack::Runtime; run ->(e) { [200, {}, [\"ok\"]] } }.to_app\nstatus, headers, _ = app.call(Rack::MockRequest.env_for(\"/\"))\np [status, headers.key?(\"x-runtime\")]"
+      },
+      {
+        "id": "router",
+        "label": "Router",
+        "sub": "config/routes.rb",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Matches the request method and path to a controller and action, and extracts path parameters. Its purpose is to decide which code handles each URL.",
+        "detail": "The route set compiles routes into a matching structure and fills params from the path. A request that matches nothing becomes a 404.",
+        "try": "require \"action_controller\"\nrequire \"action_dispatch\"\nclass PostsController < ActionController::Base; end\nroutes = ActionDispatch::Routing::RouteSet.new\nroutes.draw { get \"/posts/:id\", to: \"posts#show\" }\np routes.recognize_path(\"/posts/7\")",
+        "lesson": "routing"
+      },
+      {
+        "id": "callbacks",
+        "label": "Controller callbacks",
+        "sub": "before_action, around_action",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Hooks that run around the action: authentication, loading a record, setting locale. Their purpose is to share cross-cutting steps between actions without repeating them.",
+        "detail": "A before_action that renders or redirects halts the chain, and the action never runs. around_action wraps the action and after_action runs after it.",
+        "try": "require \"action_controller\"\nrequire \"rack\"\nclass PostsController < ActionController::Base\n  before_action { puts \"before\" }\n  def show = render(plain: \"post\")\nend\nstatus, _, body = PostsController.action(:show).call(Rack::MockRequest.env_for(\"/\"))\np status\nbody.each { |c| puts c }",
+        "lesson": "controllers"
+      },
+      {
+        "id": "action",
+        "label": "Controller action",
+        "sub": "PostsController#show",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A public method that does the request's work: reads params, calls models and chooses what to render. Its purpose is to translate an HTTP request into calls on the application's models.",
+        "detail": "Strong parameters filter user input before it reaches the model. If the action does not render, Rails renders the template named after the action.",
+        "lesson": "controllers"
+      },
+      {
+        "id": "model",
+        "label": "Model",
+        "sub": "Active Record",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Business data and rules. Active Record maps a class to a table and builds SQL from method calls.",
+        "detail": "Queries are lazy: Post.where(...) builds a Relation that runs SQL only when you read it. Validations and callbacks run around saves.",
+        "try": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Migration.verbose = false\nActiveRecord::Schema.define { create_table(:posts) { |t| t.string :title } }\nclass Post < ActiveRecord::Base; end\nputs Post.where(id: 7).to_sql",
+        "lesson": "active-record"
+      },
+      {
+        "id": "db",
+        "label": "Database",
+        "sub": "PostgreSQL",
+        "kind": "store",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The durable store that holds the rows. Its purpose is to persist data between requests and processes.",
+        "detail": "Each query uses a connection checked out from the process's pool for the duration of the call or the request."
+      },
+      {
+        "id": "view",
+        "label": "View",
+        "sub": "ERB templates, JSON",
+        "kind": "process",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Turns data into the response body: an HTML template, a partial or a JSON builder. Its purpose is to keep presentation separate from business logic.",
+        "detail": "ActionView compiles each template into a Ruby method the first time it is used, and caches the compiled result in production.",
+        "try": "require \"action_view\"\nputs ActionView::Base.with_empty_template_cache.empty.render(inline: \"<p><%= 6 * 7 %></p>\")",
+        "lesson": "views"
+      },
+      {
+        "id": "response",
+        "label": "Response",
+        "sub": "status, headers, body",
+        "kind": "boundary",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "The final Rack triple, ready to travel back up the middleware stack and out to the client. Its purpose is to be the single value that the whole stack returns to the server.",
+        "detail": "Middleware on the way back can add headers, set cookies, compress or log. Rack allows the body to be streamed."
+      }
+    ],
+    "edges": [
+      {
+        "from": "client",
+        "to": "server",
+        "label": "HTTP"
+      },
+      {
+        "from": "server",
+        "to": "mw",
+        "label": "call(env)"
+      },
+      {
+        "from": "mw",
+        "to": "router",
+        "label": "request path"
+      },
+      {
+        "from": "router",
+        "to": "callbacks",
+        "label": "dispatch"
+      },
+      {
+        "from": "callbacks",
+        "to": "action",
+        "label": "if not halted"
+      },
+      {
+        "from": "action",
+        "to": "model",
+        "label": "queries"
+      },
+      {
+        "from": "model",
+        "to": "db",
+        "label": "SQL"
+      },
+      {
+        "from": "action",
+        "to": "view",
+        "label": "render"
+      },
+      {
+        "from": "view",
+        "to": "response",
+        "label": "body"
+      },
+      {
+        "from": "response",
+        "to": "mw",
+        "label": "back through mw"
+      }
+    ],
+    "notes": [
+      "A request is a function: env in, [status, headers, body] out. Each layer only knows its neighbour.",
+      "Middleware order matters: it runs top to bottom on the way in and bottom to top on the way out.",
+      "Run bin/rails middleware and bin/rails routes in an app to see the real stack and route table."
+    ]
+  },
+  {
+    "id": "database-connections",
+    "title": "Database connections",
+    "intro": "Active Record keeps a bounded pool of database connections for each process and role. A thread checks one out when it needs to run a query and returns it afterwards, and the database server caps the total across all processes.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "threads",
+        "label": "App threads",
+        "sub": "Puma threads, job threads",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The threads that run queries: one per in-flight web request or job. Their number, together with the pool size, determines how much database concurrency the process can use.",
+        "detail": "A thread is only allowed to hold one connection at a time. If more threads want connections than the pool has, the extras wait.",
+        "lesson": "threads"
+      },
+      {
+        "id": "handler",
+        "label": "Connection handler",
+        "sub": "one pool per role/shard",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Tracks one pool per database configuration, role (writing or reading) and shard. Its purpose is to let one app talk to several databases with the right pool for each.",
+        "detail": "This is how a Rails app can route reads to a replica or select a tenant database, using connects_to and connected_to.",
+        "try": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\np ActiveRecord::Base.connection_handler.class\np ActiveRecord::Base.current_role"
+      },
+      {
+        "id": "pool",
+        "label": "Connection pool",
+        "sub": "size, checkout_timeout",
+        "kind": "store",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A fixed-size set of connections that threads borrow. The size comes from the pool setting in database.yml, usually tied to RAILS_MAX_THREADS.",
+        "detail": "If no connection frees up within checkout_timeout (5 seconds by default), the thread gets ActiveRecord::ConnectionTimeoutError. Idle connections are closed by a background reaper.",
+        "try": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\", pool: 3)\npool = ActiveRecord::Base.connection_pool\np pool.size\np pool.stat.slice(:size, :busy, :idle)",
+        "lesson": "active-record"
+      },
+      {
+        "id": "lease",
+        "label": "Checkout / lease",
+        "sub": "with_connection",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The moment a thread takes a connection from the pool and later returns it. Its purpose is to make sure a connection is used by one thread at a time.",
+        "detail": "Use connection_pool.with_connection around work done in a bare thread, so the connection is returned. Rails does this for requests and jobs automatically.",
+        "try": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Base.connection_pool.with_connection { |c| p c.class }\np ActiveRecord::Base.connection_pool.stat[:busy]"
+      },
+      {
+        "id": "adapter",
+        "label": "DB adapter",
+        "sub": "pg gem, libpq",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Translates Active Record calls into the database's wire protocol using a driver gem, such as pg for PostgreSQL. Its purpose is to hide database differences behind one Active Record API.",
+        "detail": "The adapter also holds per-connection state: transactions, the prepared-statement cache and the query cache for the current request."
+      },
+      {
+        "id": "qcache",
+        "label": "Query cache",
+        "sub": "per request",
+        "kind": "store",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A cache of identical SELECTs within a single request or job, cleared on any write. Its purpose is to remove redundant reads without any change to application code.",
+        "detail": "It is enabled by Rails around each request and each job and avoids repeating the same query inside that scope.",
+        "try": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Base.cache { p ActiveRecord::Base.connection.query_cache_enabled }"
+      },
+      {
+        "id": "bouncer",
+        "label": "Pooler",
+        "sub": "PgBouncer or RDS Proxy",
+        "kind": "external",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "An optional proxy between the app and Postgres that multiplexes many client connections onto fewer server connections. Its purpose is to let the app scale out its processes without running the database out of connections.",
+        "detail": "Useful when many processes would otherwise exceed max_connections. Transaction-pooling mode restricts features that need session state, such as session-level prepared statements or advisory locks."
+      },
+      {
+        "id": "pg",
+        "label": "PostgreSQL server",
+        "sub": "max_connections",
+        "kind": "store",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The database. Each client connection costs a server process and memory.",
+        "detail": "The server's max_connections is a hard limit. Total demand is processes times pool size, plus jobs, consoles and migrations."
+      },
+      {
+        "id": "budget",
+        "label": "Connection budget",
+        "sub": "processes x pool <= max",
+        "kind": "boundary",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "The calculation that keeps the total number of connections below what the server allows. Its purpose is to be checked before scaling out web or job processes.",
+        "detail": "Example: 4 web workers with pool 5 and 2 job processes with pool 10 need 40 connections. Leave headroom for deploys, where old and new processes overlap."
+      }
+    ],
+    "edges": [
+      {
+        "from": "threads",
+        "to": "handler",
+        "label": "needs a connection"
+      },
+      {
+        "from": "handler",
+        "to": "pool",
+        "label": "selects pool"
+      },
+      {
+        "from": "pool",
+        "to": "lease",
+        "label": "hands out"
+      },
+      {
+        "from": "lease",
+        "to": "adapter",
+        "label": "uses"
+      },
+      {
+        "from": "adapter",
+        "to": "qcache",
+        "label": "reads / fills"
+      },
+      {
+        "from": "adapter",
+        "to": "bouncer",
+        "label": "SQL over TCP"
+      },
+      {
+        "from": "bouncer",
+        "to": "pg",
+        "label": "server conns"
+      },
+      {
+        "from": "budget",
+        "to": "pg",
+        "label": "must fit under",
+        "dashed": true
+      },
+      {
+        "from": "threads",
+        "to": "pool",
+        "label": "wait if empty",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "Pool size should be at least the number of threads that can query at once; more than that wastes server connections.",
+      "Forking servers (Puma workers) each get their own pool, because connections must not be shared across processes.",
+      "Check usage with connection_pool.stat; connection timeouts usually mean slow queries holding connections, not a pool that is too small."
+    ]
+  },
+  {
+    "id": "background-processing",
+    "title": "Background processing",
+    "intro": "Slow or unreliable work is moved out of the web request into a job that a separate worker process runs later. Active Job gives Rails one interface, and a queue adapter connects it to a backend such as Sidekiq or Solid Queue.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "web",
+        "label": "Web request",
+        "sub": "controller action",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Handles the user's request and decides what must happen later, such as sending an email or processing an upload. Its purpose is to answer fast and push slow work elsewhere.",
+        "detail": "It enqueues a job with only small, serialisable arguments such as record ids, then responds quickly.",
+        "lesson": "background-jobs"
+      },
+      {
+        "id": "job",
+        "label": "Job class",
+        "sub": "ApplicationJob#perform",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A plain Ruby class whose perform method does the work. Its purpose is to package a unit of work so it can run outside the request.",
+        "detail": "Arguments are serialised (Active Job supports GlobalID so a record can be passed). Jobs should be idempotent because retries can run them more than once.",
+        "try": "require \"active_job\"\nActiveJob::Base.queue_adapter = :inline\nclass HelloJob < ActiveJob::Base\n  def perform(name) = puts(\"hello #{name}\")\nend\nHelloJob.perform_later(\"ruby\")",
+        "lesson": "background-jobs"
+      },
+      {
+        "id": "adapter",
+        "label": "Queue adapter",
+        "sub": "Active Job adapter",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "The bridge between Active Job's API and a concrete queue system. Its purpose is to let an app switch queue backends with few code changes.",
+        "detail": "Common choices are Solid Queue (the Rails 8 default, database backed), Sidekiq (Redis backed) and GoodJob (database backed). The :inline adapter runs jobs immediately and is used in tests.",
+        "try": "require \"active_job\"\nActiveJob::Base.queue_adapter = :test\np ActiveJob::Base.queue_adapter.class.name\np ActiveJob::Base.queue_adapter_name"
+      },
+      {
+        "id": "queue",
+        "label": "Queue backend",
+        "sub": "Redis or the database",
+        "kind": "store",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Durable storage for jobs waiting to run. Its purpose is to hold work durably between the web process and the worker.",
+        "detail": "Redis-based systems are fast but need a persistence strategy for jobs. Database-backed queues share the app database and can claim jobs with row locks (FOR UPDATE SKIP LOCKED)."
+      },
+      {
+        "id": "worker",
+        "label": "Worker process",
+        "sub": "separate from web",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A long-lived process that pulls jobs from the queue and runs them in a thread pool. Its purpose is to execute jobs with controlled concurrency, away from users' requests.",
+        "detail": "It boots the same app code but is scaled independently from web processes. Sidekiq runs many jobs concurrently in threads; each thread needs a database connection.",
+        "lesson": "threads"
+      },
+      {
+        "id": "retry",
+        "label": "Retry and dead set",
+        "sub": "backoff, discard",
+        "kind": "store",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Failed jobs are retried with backoff. Jobs that keep failing end up in a dead or failed set for inspection.",
+        "detail": "Active Job offers retry_on and discard_on per exception class. Alerts on dead jobs are the main signal that something is broken.",
+        "try": "require \"active_job\"\nActiveJob::Base.queue_adapter = :test\nclass FlakyJob < ActiveJob::Base\n  retry_on RuntimeError, attempts: 3, wait: 0\n  def perform = raise(\"boom\")\nend\nFlakyJob.perform_now\nputs \"retries enqueued: #{ActiveJob::Base.queue_adapter.enqueued_jobs.size}\""
+      },
+      {
+        "id": "sched",
+        "label": "Scheduler",
+        "sub": "recurring jobs",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Enqueues jobs on a timetable, like nightly reports or cleanup. Its purpose is to remove the need for hand-triggered maintenance tasks.",
+        "detail": "Solid Queue has recurring tasks configured in YAML; with Sidekiq the sidekiq-cron or sidekiq-scheduler gems fill this role. A system cron can also call a rake task."
+      },
+      {
+        "id": "effects",
+        "label": "Side effects",
+        "sub": "DB, email, external APIs",
+        "kind": "external",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "What the job actually changes: records written, emails sent, calls to third-party services. They are the reason the job exists, and where failures do harm.",
+        "detail": "Because jobs may repeat, writes should be idempotent (unique keys, upserts) and external calls should carry idempotency keys."
+      },
+      {
+        "id": "metrics",
+        "label": "Monitoring",
+        "sub": "queue depth, latency",
+        "kind": "boundary",
+        "x": 24,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Dashboards and alerts on how long jobs wait and how many fail. Its purpose is to reveal backlog and failures before users notice.",
+        "detail": "Queue latency (time from enqueue to start) is a better health signal than queue length alone."
+      }
+    ],
+    "edges": [
+      {
+        "from": "web",
+        "to": "job",
+        "label": "perform_later"
+      },
+      {
+        "from": "job",
+        "to": "adapter",
+        "label": "serialise"
+      },
+      {
+        "from": "adapter",
+        "to": "queue",
+        "label": "push"
+      },
+      {
+        "from": "queue",
+        "to": "worker",
+        "label": "pull"
+      },
+      {
+        "from": "worker",
+        "to": "retry",
+        "label": "on failure"
+      },
+      {
+        "from": "retry",
+        "to": "queue",
+        "label": "re-enqueue",
+        "dashed": true
+      },
+      {
+        "from": "sched",
+        "to": "adapter",
+        "label": "enqueue on time"
+      },
+      {
+        "from": "worker",
+        "to": "effects",
+        "label": "executes"
+      },
+      {
+        "from": "metrics",
+        "to": "queue",
+        "label": "observes",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "Enqueue after the database transaction commits, or the worker may run before the data exists.",
+      "Pass ids, not whole objects; the job should load fresh state when it runs.",
+      "Design every job to be safe if it runs twice."
+    ]
+  },
+  {
+    "id": "distributed-services",
+    "title": "Distributed services",
+    "intro": "When an application is split into several services, each owns its data and talks to the others over the network. Every call can be slow or fail, so timeouts, retries and idempotency matter more than in a single process.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "client",
+        "label": "Client",
+        "sub": "web or mobile",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Calls the system through a single public entry point. It is the origin of every request the services handle.",
+        "detail": "It should never call internal services directly."
+      },
+      {
+        "id": "lb",
+        "label": "Load balancer",
+        "sub": "routes, health checks",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Spreads requests across several instances of a service and removes unhealthy ones. Its purpose is to provide availability and horizontal scaling.",
+        "detail": "It also terminates TLS and can enforce limits at the edge."
+      },
+      {
+        "id": "gateway",
+        "label": "API gateway / BFF",
+        "sub": "auth, aggregation",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A front door that authenticates requests and combines calls to several internal services. Its purpose is to keep cross-cutting concerns out of each individual service.",
+        "detail": "A backend-for-frontend (BFF) shapes responses for one client type, such as the Next.js app."
+      },
+      {
+        "id": "rails",
+        "label": "Rails service",
+        "sub": "core business logic",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A Rails app that owns its domain and its database. Its purpose is to be the system of record for its part of the business.",
+        "detail": "It exposes a narrow API to other services instead of sharing its tables.",
+        "lesson": "service-boundaries"
+      },
+      {
+        "id": "other",
+        "label": "Other service",
+        "sub": "Node.js, Go, or Rails",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Another service with its own data and deploy cycle. Its purpose is to let teams scale and deploy parts of the system independently.",
+        "detail": "The team chooses the language by fit; the contract between services is what must stay stable.",
+        "lesson": "ruby-and-node"
+      },
+      {
+        "id": "http",
+        "label": "Sync call",
+        "sub": "HTTP with timeouts",
+        "kind": "boundary",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A direct request/response between services. Its purpose is to get an immediate answer when the caller cannot proceed without one.",
+        "detail": "Always set open and read timeouts; the default of waiting a long time lets one slow dependency exhaust every thread.",
+        "try": "require \"net/http\"\nhttp = Net::HTTP.new(\"example.invalid\", 80)\nhttp.open_timeout = 1\nhttp.read_timeout = 2\np [http.open_timeout, http.read_timeout]"
+      },
+      {
+        "id": "breaker",
+        "label": "Retry and breaker",
+        "sub": "backoff, circuit breaker",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Retries failed calls with growing delays, and stops calling a dependency that keeps failing. Its purpose is to stop one failing service from dragging down its callers.",
+        "detail": "Retries need jitter so clients do not retry in lockstep, and a limit so they do not multiply load on a struggling service.",
+        "try": "attempts = 0\nbegin\n  attempts += 1\n  raise \"temporary\" if attempts < 3\n  puts \"ok after #{attempts}\"\nrescue\n  sleep 0.01 * (2**attempts)\n  retry if attempts < 5\nend"
+      },
+      {
+        "id": "broker",
+        "label": "Message broker",
+        "sub": "Kafka, RabbitMQ, SQS",
+        "kind": "store",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Carries events between services so the sender does not wait for receivers. Its purpose is to decouple services in time and absorb traffic spikes.",
+        "detail": "Delivery is usually at-least-once, so consumers must tolerate duplicates."
+      },
+      {
+        "id": "idem",
+        "label": "Idempotency",
+        "sub": "same request, same result",
+        "kind": "boundary",
+        "x": 24,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "A design where repeating a request has the effect of doing it once. Its purpose is to make retries and duplicate deliveries harmless.",
+        "detail": "Implement with an idempotency key stored in a unique database column, checked before the work is done.",
+        "try": "require \"securerandom\"\nseen = {}\nkey = SecureRandom.uuid\n2.times { puts(seen[key] ? \"duplicate ignored\" : \"processed\"); seen[key] = true }"
+      },
+      {
+        "id": "trace",
+        "label": "Tracing",
+        "sub": "request ids, OpenTelemetry",
+        "kind": "external",
+        "x": 786,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Follows one request across services by passing a correlation or trace id. Its purpose is to make a distributed failure debuggable.",
+        "detail": "Rails sets X-Request-Id; propagate it in every outgoing call and log line."
+      }
+    ],
+    "edges": [
+      {
+        "from": "client",
+        "to": "lb",
+        "label": "HTTPS"
+      },
+      {
+        "from": "lb",
+        "to": "gateway",
+        "label": "forwards"
+      },
+      {
+        "from": "gateway",
+        "to": "rails",
+        "label": "REST/JSON"
+      },
+      {
+        "from": "rails",
+        "to": "other",
+        "label": "calls"
+      },
+      {
+        "from": "http",
+        "to": "breaker",
+        "label": "wrapped by",
+        "dashed": true
+      },
+      {
+        "from": "rails",
+        "to": "http",
+        "label": "outgoing"
+      },
+      {
+        "from": "rails",
+        "to": "broker",
+        "label": "publishes events"
+      },
+      {
+        "from": "broker",
+        "to": "other",
+        "label": "delivers"
+      },
+      {
+        "from": "idem",
+        "to": "broker",
+        "label": "dedupe",
+        "dashed": true
+      },
+      {
+        "from": "trace",
+        "to": "rails",
+        "label": "correlates",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "Network calls fail in ways local method calls do not: timeouts, partial failure, duplicates.",
+      "Prefer asynchronous events for work that does not need an immediate answer.",
+      "Do not split into services before you have a clear boundary and a team that needs independent deploys."
+    ]
+  },
+  {
+    "id": "api-architecture",
+    "title": "API architecture",
+    "intro": "An API request passes a series of gates before it reaches business logic: authentication, rate limiting, routing and validation. A published contract tells clients what to expect.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "consumer",
+        "label": "API consumer",
+        "sub": "SPA, mobile app, partner",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Any client calling the API over HTTP. It is the reason the API exists, and the party hurt most by breaking changes.",
+        "detail": "Consumers depend on the contract, not on your implementation."
+      },
+      {
+        "id": "edge",
+        "label": "Edge / gateway",
+        "sub": "TLS, CDN, limits",
+        "kind": "external",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Terminates TLS and can cache, rate limit or route before the request reaches Rails. Its purpose is to shed load and attacks before they use application resources.",
+        "detail": "A CDN can cache public GET responses that carry the right Cache-Control headers."
+      },
+      {
+        "id": "auth",
+        "label": "Authentication",
+        "sub": "tokens, API keys, sessions",
+        "kind": "process",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Establishes who is calling. Common choices are session cookies, bearer tokens or signed JWTs.",
+        "detail": "Authorisation is a separate step: decide what the caller may do on each resource.",
+        "lesson": "authentication"
+      },
+      {
+        "id": "rate",
+        "label": "Rate limiting",
+        "sub": "Rack::Attack or the edge",
+        "kind": "process",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Rejects callers that exceed a request budget, typically with a 429 response. Its purpose is to keep one caller from degrading service for the others.",
+        "detail": "It protects against abuse and accidental loops. Counters usually live in Redis so all processes share them."
+      },
+      {
+        "id": "router",
+        "label": "Router + versioning",
+        "sub": "/v1/..., namespaces",
+        "kind": "process",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Maps routes to controllers and groups them by API version. Its purpose is to keep URLs stable and organised as the API grows.",
+        "detail": "A version in the path (or a header) lets old clients keep working while new ones adopt changes.",
+        "lesson": "routing"
+      },
+      {
+        "id": "ctrl",
+        "label": "API controller",
+        "sub": "ActionController::API",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "A slimmer controller base class that leaves out view and cookie features. Its purpose is to handle HTTP concerns and delegate the real work.",
+        "detail": "It inherits from ActionController::Metal rather than ActionController::Base, and has no rendering of HTML templates by default.",
+        "try": "require \"action_controller\"\np ActionController::API.superclass\np ActionController::API.ancestors.include?(ActionController::Base)",
+        "lesson": "rest-apis"
+      },
+      {
+        "id": "params",
+        "label": "Validation",
+        "sub": "strong params, contracts",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Checks and filters input before it touches models. Its purpose is to reject bad input early with a clear error.",
+        "detail": "Return 422 with structured errors when validation fails, not a generic 500.",
+        "try": "require \"action_controller\"\nparams = ActionController::Parameters.new(post: {title: \"Hi\", admin: true})\np params.require(:post).permit(:title).to_h",
+        "lesson": "validations"
+      },
+      {
+        "id": "service",
+        "label": "Service layer",
+        "sub": "business operations",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Plain Ruby objects or model methods that implement a use case. Its purpose is to keep controllers thin and business rules testable.",
+        "detail": "Keeping logic out of controllers makes it reusable by jobs, consoles and other entry points."
+      },
+      {
+        "id": "serial",
+        "label": "Serialisation",
+        "sub": "JSON representation",
+        "kind": "process",
+        "x": 24,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Turns records into response bodies. Its purpose is to define exactly what clients can depend on.",
+        "detail": "Choose fields explicitly instead of calling to_json on a model, so schema changes do not leak into the API.",
+        "try": "require \"json\"\nrecord = {id: 1, title: \"Hi\", secret: \"x\"}\nputs JSON.generate(record.slice(:id, :title))"
+      },
+      {
+        "id": "contract",
+        "label": "OpenAPI contract",
+        "sub": "machine-readable spec",
+        "kind": "boundary",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "A document describing paths, parameters and responses. It can generate docs, client types and tests.",
+        "detail": "Contract tests compare real responses to the spec so the two cannot drift.",
+        "lesson": "rest-apis"
+      }
+    ],
+    "edges": [
+      {
+        "from": "consumer",
+        "to": "edge",
+        "label": "HTTPS"
+      },
+      {
+        "from": "edge",
+        "to": "auth",
+        "label": "forwards"
+      },
+      {
+        "from": "auth",
+        "to": "rate",
+        "label": "then"
+      },
+      {
+        "from": "rate",
+        "to": "router",
+        "label": "allowed"
+      },
+      {
+        "from": "router",
+        "to": "ctrl",
+        "label": "dispatch"
+      },
+      {
+        "from": "ctrl",
+        "to": "params",
+        "label": "permits"
+      },
+      {
+        "from": "params",
+        "to": "service",
+        "label": "valid input"
+      },
+      {
+        "from": "service",
+        "to": "serial",
+        "label": "result"
+      },
+      {
+        "from": "serial",
+        "to": "consumer",
+        "label": "JSON response"
+      },
+      {
+        "from": "contract",
+        "to": "serial",
+        "label": "describes",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "Make breaking changes only in a new version; adding optional fields is usually safe.",
+      "Return consistent error shapes and correct status codes: 401, 403, 404, 422, 429.",
+      "Use ETag or Last-Modified for cacheable reads so unchanged data costs almost nothing."
+    ]
+  },
+  {
+    "id": "deployment-architecture",
+    "title": "Deployment architecture",
+    "intro": "A typical Rails deployment builds a Docker image in CI, pushes it to a registry, and runs it on servers behind a proxy. Rails 8 ships a Dockerfile and Kamal for this flow.",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      560
+    ],
+    "nodes": [
+      {
+        "id": "git",
+        "label": "Git push",
+        "sub": "main branch",
+        "kind": "actor",
+        "x": 24,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A merge to the main branch starts the pipeline. Its purpose is to make deploys the result of reviewed, versioned code.",
+        "detail": "Everything deployed is traceable to a commit."
+      },
+      {
+        "id": "ci",
+        "label": "CI pipeline",
+        "sub": "tests, lint, security",
+        "kind": "process",
+        "x": 278,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Runs the test suite and static checks, and builds the image if they pass. Its purpose is to stop broken code before it reaches production.",
+        "detail": "Typical Rails CI runs the tests, RuboCop and Brakeman (a security scanner)."
+      },
+      {
+        "id": "image",
+        "label": "Docker image",
+        "sub": "Rails Dockerfile",
+        "kind": "store",
+        "x": 532,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "A reproducible package of Ruby, gems and app code. Its purpose is to make the same artifact run in CI, staging and production.",
+        "detail": "Rails 8 generates a multi-stage Dockerfile that precompiles assets and runs the app as a non-root user."
+      },
+      {
+        "id": "registry",
+        "label": "Container registry",
+        "sub": "stores image tags",
+        "kind": "store",
+        "x": 786,
+        "y": 24,
+        "w": 190,
+        "h": 72,
+        "desc": "Holds built images, tagged by commit. Its purpose is to be the hand-off point between build and deploy.",
+        "detail": "Servers pull from the registry, so deployments do not depend on the CI machine."
+      },
+      {
+        "id": "deploy",
+        "label": "Deploy tool",
+        "sub": "Kamal",
+        "kind": "process",
+        "x": 786,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Pulls the new image onto each server and swaps containers with minimal downtime. Its purpose is to make releases repeatable and low-downtime.",
+        "detail": "Kamal, included with Rails 8, uses SSH and Docker. It runs the new container, waits for its health check, and then routes traffic to it.",
+        "lesson": "deployment"
+      },
+      {
+        "id": "proxy",
+        "label": "Reverse proxy",
+        "sub": "kamal-proxy, nginx, Thruster",
+        "kind": "process",
+        "x": 532,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Receives public traffic, terminates TLS and forwards it to the app container. Its purpose is to keep the app servers off the public internet and to enable zero-downtime swaps.",
+        "detail": "Kamal uses its own kamal-proxy. The default Rails Docker image also runs Thruster in front of Puma for compression and asset caching."
+      },
+      {
+        "id": "app",
+        "label": "App container",
+        "sub": "Puma web server",
+        "kind": "process",
+        "x": 278,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "Runs the Rails app in Puma with several threads. Its purpose is to serve user-facing requests, scaled by adding containers.",
+        "detail": "Configuration comes from environment variables and secrets, not files baked into the image.",
+        "try": "puts ENV.fetch(\"RAILS_ENV\", \"development\")\nputs ENV.fetch(\"RAILS_MAX_THREADS\", \"3\")"
+      },
+      {
+        "id": "jobs",
+        "label": "Job container",
+        "sub": "same image, other command",
+        "kind": "process",
+        "x": 24,
+        "y": 228,
+        "w": 190,
+        "h": 72,
+        "desc": "The same image started with a job worker command. Its purpose is to run background work with its own scale and resources.",
+        "detail": "Scaling jobs separately from web means a spike in jobs does not slow user requests."
+      },
+      {
+        "id": "data",
+        "label": "Database + Redis",
+        "sub": "managed or self-hosted",
+        "kind": "store",
+        "x": 278,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "The stateful services. They are deployed and backed up separately from the app containers.",
+        "detail": "Migrations should be backward compatible with the old code, because old and new containers run side by side during a deploy."
+      },
+      {
+        "id": "observe",
+        "label": "Logs and health",
+        "sub": "/up, metrics",
+        "kind": "boundary",
+        "x": 532,
+        "y": 433,
+        "w": 190,
+        "h": 72,
+        "desc": "Rails 8 exposes /up for health checks. Logs go to stdout for the platform to collect.",
+        "detail": "The deploy tool uses the health check before shifting traffic, so a failing boot never receives requests."
+      }
+    ],
+    "edges": [
+      {
+        "from": "git",
+        "to": "ci",
+        "label": "triggers"
+      },
+      {
+        "from": "ci",
+        "to": "image",
+        "label": "builds"
+      },
+      {
+        "from": "image",
+        "to": "registry",
+        "label": "push"
+      },
+      {
+        "from": "registry",
+        "to": "deploy",
+        "label": "pull"
+      },
+      {
+        "from": "deploy",
+        "to": "proxy",
+        "label": "switches"
+      },
+      {
+        "from": "proxy",
+        "to": "app",
+        "label": "forwards"
+      },
+      {
+        "from": "app",
+        "to": "jobs",
+        "label": "same image",
+        "dashed": true
+      },
+      {
+        "from": "app",
+        "to": "data",
+        "label": "reads/writes"
+      },
+      {
+        "from": "jobs",
+        "to": "data",
+        "label": "reads/writes"
+      },
+      {
+        "from": "observe",
+        "to": "app",
+        "label": "health check",
+        "dashed": true
+      }
+    ],
+    "notes": [
+      "Build once and promote the same image through staging and production.",
+      "Run migrations as a release step, using expand-then-contract changes so old code keeps working.",
+      "Keep secrets out of the image and out of version control."
+    ]
+  }
+]

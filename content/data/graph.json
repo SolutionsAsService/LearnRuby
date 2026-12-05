@@ -1,0 +1,1080 @@
+{
+  "nodes": [
+    {
+      "id": "classes",
+      "label": "Classes",
+      "group": "object-model",
+      "summary": "A class is an object that defines the methods and constants shared by its instances.",
+      "lesson": "classes-modules",
+      "example": "class Dog\n  def initialize(name) = @name = name\n  def speak = \"#{@name} says woof\"\nend\nputs Dog.new(\"Rex\").speak\nputs Dog.class",
+      "application": "Domain models such as Invoice or User are classes that keep state and behaviour together.",
+      "output": "Rex says woof\nClass"
+    },
+    {
+      "id": "objects",
+      "label": "Objects",
+      "group": "object-model",
+      "summary": "Every value in Ruby is an object: an instance with its own state and a class that supplies behaviour.",
+      "lesson": "classes-modules",
+      "example": "o = Object.new\no.instance_variable_set(:@x, 5)\np o.instance_variables\np 3.class, nil.class, :a.class",
+      "application": "Understanding that nil, numbers and classes are objects explains most method-call surprises in production code.",
+      "output": "[:@x]\nInteger\nNilClass\nSymbol"
+    },
+    {
+      "id": "methods",
+      "label": "Methods",
+      "group": "object-model",
+      "summary": "A method is a named block of code that is looked up on the receiver's class chain when called.",
+      "lesson": "blocks-iterators",
+      "example": "def greet(name, punct: \"!\") = \"Hello, #{name}#{punct}\"\nputs greet(\"Ada\")\nputs greet(\"Ada\", punct: \"?\")\np method(:greet).arity",
+      "application": "Small, well-named methods with keyword arguments keep service objects readable and safe to extend.",
+      "output": "Hello, Ada!\nHello, Ada?\n-2"
+    },
+    {
+      "id": "modules",
+      "label": "Modules",
+      "group": "object-model",
+      "summary": "A module is a named collection of methods and constants that cannot be instantiated.",
+      "lesson": "classes-modules",
+      "example": "module Geometry\n  PI_ISH = 3.14\n  def self.area(r) = PI_ISH * r * r\nend\nputs Geometry.area(2)\np Geometry.class",
+      "application": "Modules namespace code (Billing::Invoice) and group helpers so gems do not collide.",
+      "output": "12.56\nModule"
+    },
+    {
+      "id": "mixins",
+      "label": "Mixins",
+      "group": "object-model",
+      "summary": "Including a module adds its methods to a class's ancestors, sharing behaviour without inheritance.",
+      "lesson": "mixins",
+      "example": "module Greets\n  def greet = \"Hi, I am #{name}\"\nend\nclass Person\n  include Greets\n  attr_reader :name\n  def initialize(n) = @name = n\nend\nputs Person.new(\"Lin\").greet\np Person.ancestors.first(2)",
+      "application": "Rails concerns and Comparable/Enumerable style reuse are mixins.",
+      "output": "Hi, I am Lin\n[Person, Greets]"
+    },
+    {
+      "id": "metaprogramming",
+      "label": "Metaprogramming",
+      "group": "object-model",
+      "summary": "Code that defines or changes methods and classes at run time, such as define_method and method_missing.",
+      "lesson": "metaprogramming",
+      "example": "class Config\n  %w[host port].each do |key|\n    define_method(\"#{key}=\") { |v| (@h ||= {})[key] = v }\n    define_method(key) { (@h ||= {})[key] }\n  end\nend\nc = Config.new\nc.host = \"db\"\nputs c.host\np Config.instance_methods(false).sort",
+      "application": "Active Record's attribute methods and Rails DSLs such as has_many are generated with metaprogramming.",
+      "output": "db\n[:host, :host=, :port, :port=]"
+    },
+    {
+      "id": "singleton-class",
+      "label": "Singleton classes",
+      "group": "object-model",
+      "summary": "A hidden per-object class that holds methods defined on one object, including class methods.",
+      "lesson": "metaprogramming",
+      "example": "class Tool; def self.build = new; end\np Tool.singleton_methods\no = Object.new\ndef o.hi = \"hi\"\np o.singleton_methods",
+      "application": "Class methods like User.find are singleton methods of the class object.",
+      "output": "[:build]\n[:hi]"
+    },
+    {
+      "id": "ancestors",
+      "label": "Method lookup",
+      "group": "object-model",
+      "summary": "Calls search the ancestors chain: singleton class, prepended modules, class, included modules, superclass.",
+      "lesson": "mixins",
+      "example": "module A; def who = \"A+\" + super; end\nclass Base; def who = \"Base\"; end\nclass Kid < Base; prepend A; def who = \"Kid>\" + super; end\nputs Kid.new.who\np Kid.ancestors.first(3)",
+      "application": "Debugging 'where does this method come from' uses ancestors and Method#owner.",
+      "output": "A+Kid>Base\n[A, Kid, Base]"
+    },
+    {
+      "id": "self",
+      "label": "self",
+      "group": "object-model",
+      "summary": "The current receiver: the object that unqualified method calls and instance variables refer to.",
+      "example": "puts self\nclass K\n  puts self\n  def show = self.class\nend\np K.new.show",
+      "application": "Knowing what self is inside a class body, a block and a method prevents the most common DSL bugs.",
+      "output": "main\nK\nK"
+    },
+    {
+      "id": "constants",
+      "label": "Constants",
+      "group": "object-model",
+      "summary": "Names starting with a capital letter, looked up lexically and then through ancestors.",
+      "lesson": "variables-constants",
+      "example": "MAX = 3\nmodule Shop\n  TAX = 0.2\n  def self.total(x) = x * (1 + TAX)\nend\nputs Shop.total(10)\np Shop.constants\np Object.const_get(:MAX)",
+      "application": "Rails autoloading maps constant names to files, so naming and namespacing follow file layout.",
+      "output": "12.0\n[:TAX]\n3"
+    },
+    {
+      "id": "ivars",
+      "label": "Instance variables",
+      "group": "object-model",
+      "summary": "State stored on an object, written @name and private to that object unless exposed by methods.",
+      "lesson": "classes-modules"
+    },
+    {
+      "id": "visibility",
+      "label": "Visibility",
+      "group": "object-model",
+      "summary": "public, protected and private control which receivers may call a method.",
+      "lesson": "classes-modules",
+      "example": "class Account\n  def balance = secret * 2\n  private\n  def secret = 21\nend\na = Account.new\nputs a.balance\nbegin\n  a.secret\nrescue NoMethodError => e\n  puts e.class\nend",
+      "application": "Keeping helper methods private keeps a class's public surface small and safe to refactor.",
+      "output": "42\nNoMethodError"
+    },
+    {
+      "id": "inheritance",
+      "label": "Inheritance",
+      "group": "object-model",
+      "summary": "A class takes behaviour from one superclass and can override or extend it with super.",
+      "lesson": "classes-modules"
+    },
+    {
+      "id": "blocks",
+      "label": "Blocks",
+      "group": "language",
+      "summary": "A chunk of code passed to a method with do...end or braces and run by yield.",
+      "lesson": "blocks-iterators",
+      "example": "def twice\n  yield 1\n  yield 2\nend\ntwice { |n| puts n * 10 }\np [1, 2, 3].map { |x| x * x }",
+      "application": "Blocks power transactions, iteration, file handling and Rails route DSLs.",
+      "output": "10\n20\n[1, 4, 9]"
+    },
+    {
+      "id": "procs",
+      "label": "Procs and lambdas",
+      "group": "language",
+      "summary": "Callable objects made from blocks; lambdas check arity and return from themselves.",
+      "lesson": "blocks-iterators",
+      "example": "sq = ->(x) { x * x }\npr = proc { |a, b| [a, b] }\np sq.call(4)\np pr.call(1)\np sq.lambda?, pr.lambda?",
+      "application": "Stored callbacks, validators and strategy objects are procs or lambdas.",
+      "output": "16\n[1, nil]\ntrue\nfalse"
+    },
+    {
+      "id": "closures",
+      "label": "Closures",
+      "group": "language",
+      "summary": "A block or lambda keeps access to the local variables around where it was written.",
+      "lesson": "blocks-iterators",
+      "example": "def counter\n  n = 0\n  -> { n += 1 }\nend\nc = counter\nc.call\nc.call\nputs c.call",
+      "application": "Closures hold request context in callbacks, such as the current user in a lambda scope.",
+      "output": "3"
+    },
+    {
+      "id": "enumerable",
+      "label": "Enumerable",
+      "group": "language",
+      "summary": "A mixin that gives map, select, reduce and more to any class that defines each.",
+      "lesson": "enumerators",
+      "example": "class Bag\n  include Enumerable\n  def initialize(*i) = @i = i\n  def each(&b) = @i.each(&b)\nend\nb = Bag.new(3, 1, 2)\np b.sort\np b.select(&:odd?)\np b.min",
+      "application": "Custom collections, query results and parsers expose iteration by implementing each.",
+      "output": "[1, 2, 3]\n[3, 1]\n1"
+    },
+    {
+      "id": "enumerators",
+      "label": "Enumerators",
+      "group": "language",
+      "summary": "Objects that produce a sequence on demand, including lazy and infinite ones.",
+      "lesson": "enumerators",
+      "example": "fib = Enumerator.new do |y|\n  a, b = 0, 1\n  loop { y << a; a, b = b, a + b }\nend\np fib.take(8)\np (1..Float::INFINITY).lazy.select(&:even?).first(3)",
+      "application": "Lazy enumerators process large files and API pages without loading everything into memory.",
+      "output": "[0, 1, 1, 2, 3, 5, 8, 13]\n[2, 4, 6]"
+    },
+    {
+      "id": "symbols",
+      "label": "Symbols",
+      "group": "language",
+      "summary": "Immutable, interned names used as hash keys and method references.",
+      "lesson": "strings-symbols",
+      "example": "p :a.equal?(:a)\np \"a\".equal?(\"a\")\np %w[x y].map(&:upcase)\np :upcase.to_proc.call(\"ruby\")",
+      "application": "Symbols keep option hashes and attribute names cheap to compare.",
+      "output": "true\nfalse\n[\"X\", \"Y\"]\n\"RUBY\""
+    },
+    {
+      "id": "strings",
+      "label": "Strings",
+      "group": "language",
+      "summary": "Mutable sequences of characters with an encoding, UTF-8 by default.",
+      "lesson": "strings-symbols",
+      "example": "s = \"h\\u00e9llo\"\np s.length, s.bytesize\np s.encoding\nputs \"%d chars\" % s.length\np s.frozen?",
+      "application": "Encoding bugs in imports and APIs come from mixing byte and character thinking.",
+      "output": "5\n6\n#<Encoding:UTF-8>\n5 chars\nfalse"
+    },
+    {
+      "id": "arrays",
+      "label": "Arrays",
+      "group": "language",
+      "summary": "Ordered, growable lists with a large library of transformation methods.",
+      "lesson": "arrays-hashes",
+      "example": "a = [5, 3, 8, 1]\np a.sort, a.max, a.sum\np a.each_slice(2).to_a\np a.partition(&:odd?)",
+      "application": "Query results and CSV rows are arrays of values processed with map and group_by.",
+      "output": "[1, 3, 5, 8]\n8\n17\n[[5, 3], [8, 1]]\n[[5, 3, 1], [8]]"
+    },
+    {
+      "id": "hashes",
+      "label": "Hashes",
+      "group": "language",
+      "summary": "Insertion-ordered key-value maps with fast lookup.",
+      "lesson": "arrays-hashes",
+      "example": "h = {name: \"Ada\", role: \"dev\"}\np h[:name]\np h.to_a\ncounts = Hash.new(0)\n%w[a b a].each { |w| counts[w] += 1 }\np counts\np h.transform_values(&:upcase)",
+      "application": "JSON payloads, params and configuration are hashes.",
+      "output": "\"Ada\"\n[[:name, \"Ada\"], [:role, \"dev\"]]\n{\"a\"=>2, \"b\"=>1}\n{:name=>\"ADA\", :role=>\"DEV\"}"
+    },
+    {
+      "id": "ranges",
+      "label": "Ranges",
+      "group": "language",
+      "summary": "Objects representing an interval, usable for iteration, slicing and matching.",
+      "lesson": "arrays-hashes"
+    },
+    {
+      "id": "exceptions",
+      "label": "Exceptions",
+      "group": "language",
+      "summary": "Errors are objects raised with raise and handled with rescue, ensure and retry.",
+      "lesson": "exceptions",
+      "example": "class AppError < StandardError; end\ndef risky = raise(AppError, \"bad input\")\nbegin\n  risky\nrescue AppError => e\n  puts \"#{e.class}: #{e.message}\"\nensure\n  puts \"cleanup\"\nend",
+      "application": "A hierarchy of custom errors lets controllers map failures to the right HTTP status.",
+      "output": "AppError: bad input\ncleanup"
+    },
+    {
+      "id": "pattern-matching",
+      "label": "Pattern matching",
+      "group": "language",
+      "summary": "case/in destructures arrays, hashes and objects and binds variables in one step.",
+      "example": "def kind(x)\n  case x\n  in {type: \"user\", name: String => n} then \"user #{n}\"\n  in [first, *] then \"list starting #{first}\"\n  in Integer | Float => num then \"number #{num}\"\n  else \"other\"\n  end\nend\nputs kind({type: \"user\", name: \"Ada\"})\nputs kind([9, 8])\nputs kind(2.5)",
+      "application": "Parsing webhook payloads and JSON responses with case/in replaces nested hash checks.",
+      "output": "user Ada\nlist starting 9\nnumber 2.5"
+    },
+    {
+      "id": "keyword-args",
+      "label": "Keyword arguments",
+      "group": "language",
+      "summary": "Named parameters that make calls self-documenting and allow defaults.",
+      "lesson": "methods"
+    },
+    {
+      "id": "struct-data",
+      "label": "Struct and Data",
+      "group": "language",
+      "summary": "Small value classes: Struct is mutable, Data.define builds immutable ones (Ruby 3.2+).",
+      "example": "Point = Data.define(:x, :y)\npt = Point.new(x: 1, y: 2)\np pt\np pt.with(y: 5)\nbegin\n  pt.instance_variable_set(:@x, 9)\nrescue FrozenError => e\n  puts e.class\nend",
+      "application": "Value objects for money, coordinates or API responses stay safe when passed between services.",
+      "output": "#<data Point x=1, y=2>\n#<data Point x=1, y=5>\nFrozenError"
+    },
+    {
+      "id": "comparable",
+      "label": "Comparable",
+      "group": "language",
+      "summary": "A mixin that adds <, >, between? and clamp to classes defining <=>.",
+      "lesson": "mixins",
+      "example": "class Version\n  include Comparable\n  attr_reader :n\n  def initialize(n) = @n = n\n  def <=>(o) = n <=> o.n\nend\np Version.new(2) > Version.new(1)\np Version.new(5).clamp(Version.new(1), Version.new(3)).n",
+      "application": "Sortable domain values such as versions and money implement <=> once.",
+      "output": "true\n3"
+    },
+    {
+      "id": "freeze",
+      "label": "Immutability",
+      "group": "language",
+      "summary": "freeze makes an object read-only; frozen string literals prevent accidental mutation.",
+      "lesson": "variables-constants",
+      "example": "CONFIG = {env: \"prod\"}.freeze\nbegin\n  CONFIG[:env] = \"dev\"\nrescue FrozenError => e\n  puts e.message\nend",
+      "application": "Frozen constants avoid shared-state bugs in multithreaded servers.",
+      "output": "can't modify frozen Hash: {:env=>\"prod\"}"
+    },
+    {
+      "id": "nil-truthiness",
+      "label": "nil and truthiness",
+      "group": "language",
+      "summary": "Only nil and false are falsy; everything else, including 0 and empty strings, is true.",
+      "lesson": "variables-constants"
+    },
+    {
+      "id": "yarv",
+      "label": "YARV",
+      "group": "runtime",
+      "summary": "The bytecode virtual machine that executes Ruby code in MRI.",
+      "lesson": "performance",
+      "example": "puts RubyVM::InstructionSequence.compile(\"1 + 2\").disasm.lines.grep(/opt_plus|putobject/).first(2)",
+      "application": "Reading bytecode helps explain why some constructs allocate or dispatch more than others.",
+      "output": "0000 putobject_INT2FIX_1_                                             (   1)[Li]\n0001 putobject                              2"
+    },
+    {
+      "id": "gc",
+      "label": "Garbage collector",
+      "group": "runtime",
+      "summary": "Automatic memory management that reclaims unreachable objects, generational and incremental.",
+      "lesson": "garbage-collection",
+      "example": "before = GC.stat(:total_allocated_objects)\n1000.times { \"tmp\" }\nputs GC.stat(:total_allocated_objects) - before >= 1000\nGC.start\nputs GC.count > 0",
+      "application": "Allocation-heavy request paths raise GC time; tools like memory_profiler show where objects come from.",
+      "output": "true\ntrue"
+    },
+    {
+      "id": "gvl",
+      "label": "GVL",
+      "group": "runtime",
+      "summary": "The global VM lock: only one thread per Ractor runs Ruby code at a time.",
+      "lesson": "threads"
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "group": "runtime",
+      "summary": "Native threads that run concurrently for IO, scheduled by the OS but serialized by the GVL.",
+      "lesson": "threads",
+      "example": "results = []\nm = Mutex.new\nts = 3.times.map { |i| Thread.new { sleep 0.01; m.synchronize { results << i } } }\nts.each(&:join)\np results.sort",
+      "application": "Puma serves requests on threads; shared state needs a Mutex or must be avoided.",
+      "output": "[0, 1, 2]"
+    },
+    {
+      "id": "fibers",
+      "label": "Fibers",
+      "group": "runtime",
+      "summary": "Lightweight, cooperatively scheduled coroutines that pause and resume with Fiber.yield.",
+      "lesson": "fibers",
+      "example": "f = Fiber.new do\n  Fiber.yield 1\n  Fiber.yield 2\n  3\nend\np f.resume, f.resume, f.resume",
+      "application": "Enumerator#next and async IO schedulers are built on fibers.",
+      "output": "1\n2\n3"
+    },
+    {
+      "id": "ractors",
+      "label": "Ractors",
+      "group": "runtime",
+      "summary": "An experimental actor-style parallelism feature with isolated object spaces and no shared GVL.",
+      "lesson": "threads"
+    },
+    {
+      "id": "yjit",
+      "label": "YJIT",
+      "group": "runtime",
+      "summary": "A just-in-time compiler inside MRI that speeds up hot Ruby code.",
+      "lesson": "performance"
+    },
+    {
+      "id": "shapes",
+      "label": "Object shapes",
+      "group": "runtime",
+      "summary": "A Ruby 3.2+ mechanism that stores instance variable layouts per class so ivar access is fast.",
+      "lesson": "performance"
+    },
+    {
+      "id": "mvc",
+      "label": "MVC",
+      "group": "rails",
+      "summary": "Rails splits an app into models (data), views (presentation) and controllers (flow).",
+      "lesson": "mvc-architecture"
+    },
+    {
+      "id": "rack",
+      "label": "Rack",
+      "group": "rails",
+      "summary": "The interface between web servers and Ruby apps: call(env) returns [status, headers, body].",
+      "lesson": "mvc-architecture",
+      "example": "require \"rack\"\napp = ->(env) { [200, {\"content-type\" => \"text/plain\"}, [\"hi from #{env[\"PATH_INFO\"]}\"]] }\nstatus, _h, body = app.call(Rack::MockRequest.env_for(\"/ping\"))\nputs status\nputs body.first",
+      "application": "Every Ruby web framework and middleware stack, including Rails, is a Rack app.",
+      "output": "200\nhi from /ping"
+    },
+    {
+      "id": "middleware",
+      "label": "Middleware",
+      "group": "rails",
+      "summary": "Rack apps wrapped around other Rack apps to handle cross-cutting concerns.",
+      "lesson": "mvc-architecture",
+      "example": "require \"rack\"\napp = Rack::Builder.new do\n  use Rack::Runtime\n  run ->(env) { [200, {}, [\"ok\"]] }\nend.to_app\n_, headers, _ = app.call(Rack::MockRequest.env_for(\"/\"))\np headers.key?(\"x-runtime\")",
+      "application": "Logging, auth, compression and rate limiting are middleware in production stacks.",
+      "output": "true"
+    },
+    {
+      "id": "routing",
+      "label": "Routing",
+      "group": "rails",
+      "summary": "Maps URLs and HTTP verbs to controller actions.",
+      "lesson": "routing",
+      "example": "require \"action_controller\"\nrequire \"action_dispatch\"\nclass ArticlesController < ActionController::Base; end\nroutes = ActionDispatch::Routing::RouteSet.new\nroutes.draw { resources :articles, only: [:index, :show] }\np routes.recognize_path(\"/articles/3\")\np routes.recognize_path(\"/articles\", method: :get)",
+      "application": "Routes define the public URL contract of the app and are checked with bin/rails routes.",
+      "output": "{:controller=>\"articles\", :action=>\"show\", :id=>\"3\"}\n{:controller=>\"articles\", :action=>\"index\"}"
+    },
+    {
+      "id": "controllers",
+      "label": "Controllers",
+      "group": "rails",
+      "summary": "Receive a request, call models and choose a response.",
+      "lesson": "controllers"
+    },
+    {
+      "id": "active-record",
+      "label": "Active Record",
+      "group": "rails",
+      "summary": "The Rails ORM: maps tables to classes and builds SQL from method chains.",
+      "lesson": "active-record",
+      "example": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Migration.verbose = false\nActiveRecord::Schema.define { create_table(:books) { |t| t.string :title; t.integer :pages } }\nclass Book < ActiveRecord::Base; end\nBook.create!(title: \"Ruby\", pages: 300)\nBook.create!(title: \"Rails\", pages: 500)\nputs Book.where(\"pages > ?\", 400).pluck(:title).inspect\nputs Book.order(:pages).first.title",
+      "application": "Most Rails data access goes through Active Record; N+1 queries and missing indexes are the usual performance issues.",
+      "output": "[\"Rails\"]\nRuby"
+    },
+    {
+      "id": "migrations",
+      "label": "Migrations",
+      "group": "rails",
+      "summary": "Versioned Ruby scripts that change the database schema.",
+      "lesson": "migrations"
+    },
+    {
+      "id": "associations",
+      "label": "Associations",
+      "group": "rails",
+      "summary": "has_many, belongs_to and friends that link models through foreign keys.",
+      "lesson": "associations",
+      "example": "require \"active_record\"\nActiveRecord::Base.establish_connection(adapter: \"sqlite3\", database: \":memory:\")\nActiveRecord::Migration.verbose = false\nActiveRecord::Schema.define do\n  create_table(:authors) { |t| t.string :name }\n  create_table(:posts) { |t| t.string :title; t.references :author }\nend\nclass Author < ActiveRecord::Base; has_many :posts; end\nclass Post < ActiveRecord::Base; belongs_to :author; end\na = Author.create!(name: \"Ada\")\na.posts.create!(title: \"Notes\")\np a.posts.map(&:title)\np Post.first.author.name",
+      "application": "Eager loading with includes avoids N+1 queries when listing parents with children.",
+      "output": "[\"Notes\"]\n\"Ada\""
+    },
+    {
+      "id": "validations",
+      "label": "Validations",
+      "group": "rails",
+      "summary": "Rules checked before a record is saved, with error messages on failure.",
+      "lesson": "validations",
+      "example": "require \"active_model\"\nclass Signup\n  include ActiveModel::Model\n  attr_accessor :email\n  validates :email, presence: true, format: {with: /@/}\nend\ns = Signup.new(email: \"nope\")\np s.valid?\np s.errors.full_messages",
+      "application": "Model validations are a guard, but unique constraints in the database are the real guarantee.",
+      "output": "false\n[\"Email is invalid\"]"
+    },
+    {
+      "id": "callbacks",
+      "label": "Callbacks",
+      "group": "rails",
+      "summary": "Hooks like before_save and after_commit that run around model and controller events.",
+      "lesson": "validations"
+    },
+    {
+      "id": "views",
+      "label": "Views",
+      "group": "rails",
+      "summary": "Templates, usually ERB, that render the response body.",
+      "lesson": "views"
+    },
+    {
+      "id": "active-job",
+      "label": "Active Job",
+      "group": "rails",
+      "summary": "A common interface for background jobs with pluggable queue backends.",
+      "lesson": "background-jobs",
+      "example": "require \"active_job\"\nActiveJob::Base.queue_adapter = :inline\nActiveJob::Base.logger = Logger.new(nil)\nclass WelcomeJob < ActiveJob::Base\n  def perform(name) = puts(\"welcome #{name}\")\nend\nWelcomeJob.perform_later(\"Ada\")",
+      "application": "Emails, imports and webhooks are pushed to jobs so web requests stay fast.",
+      "output": "welcome Ada"
+    },
+    {
+      "id": "caching",
+      "label": "Caching",
+      "group": "rails",
+      "summary": "Stores computed results in a cache store so repeated work is skipped.",
+      "lesson": "caching",
+      "example": "require \"active_support\"\nrequire \"active_support/cache\"\ncache = ActiveSupport::Cache::MemoryStore.new\ncalls = 0\n2.times { cache.fetch(\"k\") { calls += 1; \"value\" } }\nputs calls\nputs cache.read(\"k\")",
+      "application": "Fragment, low-level and HTTP caching reduce database and rendering load.",
+      "output": "1\nvalue"
+    },
+    {
+      "id": "action-cable",
+      "label": "Action Cable",
+      "group": "rails",
+      "summary": "WebSocket support that pushes messages from the server to subscribed clients.",
+      "lesson": "action-cable"
+    },
+    {
+      "id": "strong-params",
+      "label": "Strong parameters",
+      "group": "rails",
+      "summary": "Whitelisting of request parameters before mass assignment.",
+      "lesson": "controllers",
+      "example": "require \"action_controller\"\nparams = ActionController::Parameters.new(user: {name: \"Ada\", admin: true})\np params.require(:user).permit(:name).to_h",
+      "application": "Prevents attackers from setting columns like admin through form fields.",
+      "output": "{\"name\"=>\"Ada\"}"
+    },
+    {
+      "id": "authentication",
+      "label": "Authentication",
+      "group": "rails",
+      "summary": "Proving who a user is: sessions, tokens and password digests.",
+      "lesson": "authentication"
+    },
+    {
+      "id": "bundler",
+      "label": "Bundler",
+      "group": "tooling",
+      "summary": "Resolves and locks gem versions per project through Gemfile and Gemfile.lock.",
+      "lesson": "ruby-tooling"
+    },
+    {
+      "id": "rubygems",
+      "label": "RubyGems",
+      "group": "tooling",
+      "summary": "The package system and registry for Ruby libraries.",
+      "lesson": "ruby-tooling",
+      "example": "spec = Gem::Specification.find_by_name(\"rack\")\nputs spec.name\nputs spec.version.class\nputs Gem::Version.new(\"3.1.0\") > Gem::Version.new(\"3.0.9\")",
+      "application": "Gem versions follow semantic-style comparison; pinning avoids surprise upgrades.",
+      "output": "rack\nGem::Version\ntrue"
+    },
+    {
+      "id": "rake",
+      "label": "Rake",
+      "group": "tooling",
+      "summary": "A task runner whose tasks are written in Ruby.",
+      "lesson": "ruby-tooling"
+    },
+    {
+      "id": "irb",
+      "label": "IRB and debug",
+      "group": "tooling",
+      "summary": "The interactive console and the debug gem for stepping through code.",
+      "lesson": "ruby-tooling"
+    },
+    {
+      "id": "rubocop",
+      "label": "RuboCop",
+      "group": "tooling",
+      "summary": "A style and static-analysis linter configured per project.",
+      "lesson": "ruby-tooling"
+    },
+    {
+      "id": "testing",
+      "label": "Minitest and RSpec",
+      "group": "tooling",
+      "summary": "The two main test frameworks; Rails defaults to Minitest.",
+      "lesson": "testing"
+    },
+    {
+      "id": "benchmark",
+      "label": "Profiling",
+      "group": "tooling",
+      "summary": "Benchmark, stackprof and memory_profiler measure time and allocations.",
+      "lesson": "performance",
+      "example": "require \"benchmark\"\nt = Benchmark.realtime { 1000.times { [1, 2, 3].sum } }\nputs t < 1.0",
+      "application": "Measure before optimising; production profiling finds the real hotspots.",
+      "output": "true"
+    }
+  ],
+  "edges": [
+    {
+      "source": "classes",
+      "target": "objects",
+      "label": "instantiates"
+    },
+    {
+      "source": "objects",
+      "target": "methods",
+      "label": "respond to"
+    },
+    {
+      "source": "methods",
+      "target": "modules",
+      "label": "grouped in"
+    },
+    {
+      "source": "modules",
+      "target": "mixins",
+      "label": "included as"
+    },
+    {
+      "source": "mixins",
+      "target": "metaprogramming",
+      "label": "enables"
+    },
+    {
+      "source": "classes",
+      "target": "inheritance",
+      "label": "extend via"
+    },
+    {
+      "source": "inheritance",
+      "target": "ancestors",
+      "label": "builds"
+    },
+    {
+      "source": "mixins",
+      "target": "ancestors",
+      "label": "adds to"
+    },
+    {
+      "source": "ancestors",
+      "target": "methods",
+      "label": "resolves"
+    },
+    {
+      "source": "classes",
+      "target": "ivars",
+      "label": "declare state"
+    },
+    {
+      "source": "objects",
+      "target": "ivars",
+      "label": "hold"
+    },
+    {
+      "source": "classes",
+      "target": "visibility",
+      "label": "control access"
+    },
+    {
+      "source": "methods",
+      "target": "visibility",
+      "label": "limited by"
+    },
+    {
+      "source": "classes",
+      "target": "constants",
+      "label": "define"
+    },
+    {
+      "source": "modules",
+      "target": "constants",
+      "label": "namespace"
+    },
+    {
+      "source": "objects",
+      "target": "singleton-class",
+      "label": "have"
+    },
+    {
+      "source": "singleton-class",
+      "target": "metaprogramming",
+      "label": "used in"
+    },
+    {
+      "source": "classes",
+      "target": "singleton-class",
+      "label": "class methods"
+    },
+    {
+      "source": "self",
+      "target": "methods",
+      "label": "receiver of"
+    },
+    {
+      "source": "self",
+      "target": "ivars",
+      "label": "owns"
+    },
+    {
+      "source": "metaprogramming",
+      "target": "methods",
+      "label": "defines"
+    },
+    {
+      "source": "objects",
+      "target": "nil-truthiness",
+      "label": "can be"
+    },
+    {
+      "source": "methods",
+      "target": "blocks",
+      "label": "accept"
+    },
+    {
+      "source": "blocks",
+      "target": "procs",
+      "label": "become"
+    },
+    {
+      "source": "procs",
+      "target": "closures",
+      "label": "are"
+    },
+    {
+      "source": "blocks",
+      "target": "closures",
+      "label": "capture"
+    },
+    {
+      "source": "blocks",
+      "target": "enumerable",
+      "label": "drive"
+    },
+    {
+      "source": "enumerable",
+      "target": "enumerators",
+      "label": "returns"
+    },
+    {
+      "source": "enumerable",
+      "target": "arrays",
+      "label": "implemented by"
+    },
+    {
+      "source": "enumerable",
+      "target": "hashes",
+      "label": "implemented by"
+    },
+    {
+      "source": "ranges",
+      "target": "enumerable",
+      "label": "includes"
+    },
+    {
+      "source": "mixins",
+      "target": "enumerable",
+      "label": "example of"
+    },
+    {
+      "source": "mixins",
+      "target": "comparable",
+      "label": "example of"
+    },
+    {
+      "source": "comparable",
+      "target": "ranges",
+      "label": "orders"
+    },
+    {
+      "source": "symbols",
+      "target": "hashes",
+      "label": "common keys"
+    },
+    {
+      "source": "symbols",
+      "target": "strings",
+      "label": "related to"
+    },
+    {
+      "source": "methods",
+      "target": "keyword-args",
+      "label": "use"
+    },
+    {
+      "source": "keyword-args",
+      "target": "hashes",
+      "label": "passed as"
+    },
+    {
+      "source": "exceptions",
+      "target": "methods",
+      "label": "raised in"
+    },
+    {
+      "source": "exceptions",
+      "target": "inheritance",
+      "label": "form a tree"
+    },
+    {
+      "source": "pattern-matching",
+      "target": "hashes",
+      "label": "destructures"
+    },
+    {
+      "source": "pattern-matching",
+      "target": "arrays",
+      "label": "destructures"
+    },
+    {
+      "source": "struct-data",
+      "target": "objects",
+      "label": "value objects"
+    },
+    {
+      "source": "struct-data",
+      "target": "freeze",
+      "label": "immutable via"
+    },
+    {
+      "source": "freeze",
+      "target": "strings",
+      "label": "applies to"
+    },
+    {
+      "source": "freeze",
+      "target": "constants",
+      "label": "protects"
+    },
+    {
+      "source": "struct-data",
+      "target": "pattern-matching",
+      "label": "deconstructs"
+    },
+    {
+      "source": "yarv",
+      "target": "methods",
+      "label": "executes"
+    },
+    {
+      "source": "yarv",
+      "target": "gc",
+      "label": "allocates in"
+    },
+    {
+      "source": "gc",
+      "target": "objects",
+      "label": "reclaims"
+    },
+    {
+      "source": "gvl",
+      "target": "threads",
+      "label": "limits"
+    },
+    {
+      "source": "threads",
+      "target": "fibers",
+      "label": "compare with"
+    },
+    {
+      "source": "gvl",
+      "target": "ractors",
+      "label": "avoided by"
+    },
+    {
+      "source": "threads",
+      "target": "ractors",
+      "label": "compare with"
+    },
+    {
+      "source": "yarv",
+      "target": "yjit",
+      "label": "compiled by"
+    },
+    {
+      "source": "yjit",
+      "target": "shapes",
+      "label": "uses"
+    },
+    {
+      "source": "shapes",
+      "target": "ivars",
+      "label": "indexes"
+    },
+    {
+      "source": "yjit",
+      "target": "methods",
+      "label": "speeds up"
+    },
+    {
+      "source": "gc",
+      "target": "shapes",
+      "label": "scans"
+    },
+    {
+      "source": "fibers",
+      "target": "enumerators",
+      "label": "power next"
+    },
+    {
+      "source": "threads",
+      "target": "exceptions",
+      "label": "propagate"
+    },
+    {
+      "source": "rack",
+      "target": "middleware",
+      "label": "wrapped by"
+    },
+    {
+      "source": "rack",
+      "target": "controllers",
+      "label": "calls"
+    },
+    {
+      "source": "middleware",
+      "target": "routing",
+      "label": "precedes"
+    },
+    {
+      "source": "routing",
+      "target": "controllers",
+      "label": "dispatches"
+    },
+    {
+      "source": "controllers",
+      "target": "views",
+      "label": "renders"
+    },
+    {
+      "source": "controllers",
+      "target": "active-record",
+      "label": "queries"
+    },
+    {
+      "source": "controllers",
+      "target": "strong-params",
+      "label": "filter with"
+    },
+    {
+      "source": "controllers",
+      "target": "callbacks",
+      "label": "run"
+    },
+    {
+      "source": "mvc",
+      "target": "controllers",
+      "label": "includes"
+    },
+    {
+      "source": "mvc",
+      "target": "views",
+      "label": "includes"
+    },
+    {
+      "source": "mvc",
+      "target": "active-record",
+      "label": "includes"
+    },
+    {
+      "source": "active-record",
+      "target": "migrations",
+      "label": "schema from"
+    },
+    {
+      "source": "active-record",
+      "target": "associations",
+      "label": "has"
+    },
+    {
+      "source": "active-record",
+      "target": "validations",
+      "label": "checks"
+    },
+    {
+      "source": "active-record",
+      "target": "callbacks",
+      "label": "fires"
+    },
+    {
+      "source": "validations",
+      "target": "callbacks",
+      "label": "run before"
+    },
+    {
+      "source": "active-record",
+      "target": "caching",
+      "label": "cached by"
+    },
+    {
+      "source": "active-job",
+      "target": "active-record",
+      "label": "loads via"
+    },
+    {
+      "source": "controllers",
+      "target": "active-job",
+      "label": "enqueues"
+    },
+    {
+      "source": "action-cable",
+      "target": "rack",
+      "label": "mounted in"
+    },
+    {
+      "source": "controllers",
+      "target": "authentication",
+      "label": "guarded by"
+    },
+    {
+      "source": "authentication",
+      "target": "middleware",
+      "label": "session in"
+    },
+    {
+      "source": "classes",
+      "target": "active-record",
+      "label": "base of models"
+    },
+    {
+      "source": "metaprogramming",
+      "target": "active-record",
+      "label": "builds attrs"
+    },
+    {
+      "source": "metaprogramming",
+      "target": "routing",
+      "label": "powers DSL of"
+    },
+    {
+      "source": "blocks",
+      "target": "routing",
+      "label": "configure with"
+    },
+    {
+      "source": "bundler",
+      "target": "rubygems",
+      "label": "resolves from"
+    },
+    {
+      "source": "bundler",
+      "target": "rake",
+      "label": "runs via"
+    },
+    {
+      "source": "rake",
+      "target": "migrations",
+      "label": "runs"
+    },
+    {
+      "source": "irb",
+      "target": "metaprogramming",
+      "label": "inspects with"
+    },
+    {
+      "source": "rubocop",
+      "target": "bundler",
+      "label": "installed by"
+    },
+    {
+      "source": "testing",
+      "target": "bundler",
+      "label": "installed by"
+    },
+    {
+      "source": "testing",
+      "target": "active-record",
+      "label": "tests"
+    },
+    {
+      "source": "benchmark",
+      "target": "gc",
+      "label": "measures"
+    },
+    {
+      "source": "benchmark",
+      "target": "yjit",
+      "label": "compares"
+    },
+    {
+      "source": "testing",
+      "target": "exceptions",
+      "label": "assert on"
+    },
+    {
+      "source": "irb",
+      "target": "objects",
+      "label": "explores"
+    },
+    {
+      "source": "methods",
+      "target": "nil-truthiness",
+      "label": "may return"
+    },
+    {
+      "source": "associations",
+      "target": "migrations",
+      "label": "foreign keys"
+    },
+    {
+      "source": "caching",
+      "target": "views",
+      "label": "fragments of"
+    },
+    {
+      "source": "action-cable",
+      "target": "threads",
+      "label": "uses"
+    },
+    {
+      "source": "strong-params",
+      "target": "hashes",
+      "label": "wraps"
+    },
+    {
+      "source": "rubygems",
+      "target": "rack",
+      "label": "distributes"
+    },
+    {
+      "source": "rubocop",
+      "target": "testing",
+      "label": "runs with"
+    },
+    {
+      "source": "caching",
+      "target": "active-job",
+      "label": "warmed by"
+    }
+  ]
+}

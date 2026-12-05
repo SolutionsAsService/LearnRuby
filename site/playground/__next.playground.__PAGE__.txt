@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3478r--0we383.js"
+3:I[42364,["$2"],"SiteHeader"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/_next/static/chunks/1zef2--xmsgsu.js"
+7:"/_next/static/chunks/0t6z9esn4t-99.js"
+8:"/_next/static/chunks/24h7mkjkz78uf.js"
+9:"/_next/static/chunks/0gctw7bdpogr6.js"
+a:I[22016,["$2","$6","$7","$8","$9"],""]
+b:I[42364,["$2"],"SiteFooter"]
+12:I[35670,["$2","$6","$7","$8","$9"],"Playground"]
+13:I[97367,["$2"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2"],"$19"]
+:HL["/_next/static/chunks/1gdr7gd9_bxws.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","div",null,{"className":"wrap page-h","children":[["$","p",null,{"className":"tag","style":{"color":"var(--ruby-ink)"},"children":"Ruby Playground"}],["$","h1",null,{"children":"Run Ruby here"}],"$undefined"]}],["$","div",null,{"className":"wrap","style":{"marginTop":12},"children":["$","$L12",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1zef2--xmsgsu.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0t6z9esn4t-99.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/24h7mkjkz78uf.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/0gctw7bdpogr6.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$d"}}]]
+e:[["children",{"s":"playground","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1gdr7gd9_bxws.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3478r--0we383.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","div",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"className":"wrap","style":{"padding":"80px 24px"},"children":[["$","h1",null,{"style":{"fontSize":72,"textTransform":"uppercase"},"children":"404"}],["$","p",null,{"className":"mono","children":"That page is not in the workshop."}],["$","p",null,{"children":[["$","$La",null,{"className":"btn","href":"/","children":"Back to the landing page"}]," ",["$","$La",null,{"className":"btn ghost","href":"/search/","children":"Search"}]]}]]}],[]]}]}],["$","$Lb",null,{}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ruby Playground · RubyForge"}],["$","meta","1",{"name":"description","content":"Write and run Ruby 3.3 in your browser, sandboxed in a Web Worker with a time limit."}],["$","meta","2",{"property":"og:title","content":"RubyForge"}],["$","meta","3",{"property":"og:description","content":"Write beautiful code. Build something real."}],["$","meta","4",{"property":"og:image","content":"https://learnruby.shadw.app/og.png"}],["$","meta","5",{"property":"og:image:width","content":"1200"}],["$","meta","6",{"property":"og:image:height","content":"630"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"RubyForge"}],["$","meta","10",{"name":"twitter:description","content":"Write beautiful code. Build something real."}],["$","meta","11",{"name":"twitter:image","content":"https://learnruby.shadw.app/og.png"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$d"}},"u":"$@1c","b":"mkflSPr6cKJLXhUsJ6nuu"}
+15:null
+d:300
+1c:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1b:"$undefined"
+16:"$undefined"

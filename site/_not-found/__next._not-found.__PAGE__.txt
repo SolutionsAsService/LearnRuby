@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3478r--0we383.js"
+3:I[42364,["$2"],"SiteHeader"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+7:I[42364,["$2"],"SiteFooter"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+:HL["/_next/static/chunks/1gdr7gd9_bxws.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"wrap","style":{"padding":"80px 24px"},"children":[["$","h1",null,{"style":{"fontSize":72,"textTransform":"uppercase"},"children":"404"}],["$","p",null,{"className":"mono","children":"That page is not in the workshop."}],["$","p",null,{"children":[["$","$L6",null,{"className":"btn","href":"/","children":"Back to the landing page"}]," ",["$","$L6",null,{"className":"btn ghost","href":"/search/","children":"Search"}]]}]]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1gdr7gd9_bxws.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3478r--0we383.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","div",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"className":"wrap","style":{"padding":"80px 24px"},"children":[["$","h1",null,{"style":{"fontSize":72,"textTransform":"uppercase"},"children":"404"}],["$","p",null,{"className":"mono","children":"That page is not in the workshop."}],["$","p",null,{"children":[["$","$L6",null,{"className":"btn","href":"/","children":"Back to the landing page"}]," ",["$","$L6",null,{"className":"btn ghost","href":"/search/","children":"Search"}]]}]]}],[]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"RubyForge: the Ruby engineering workshop"}],["$","meta","1",{"name":"description","content":"Learn Ruby, master Rails, build production software. Every lesson example is run on real Ruby and its output recorded."}],["$","meta","2",{"property":"og:title","content":"RubyForge"}],["$","meta","3",{"property":"og:description","content":"Write beautiful code. Build something real."}],["$","meta","4",{"property":"og:image","content":"https://learnruby.shadw.app/og.png"}],["$","meta","5",{"property":"og:image:width","content":"1200"}],["$","meta","6",{"property":"og:image:height","content":"630"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"RubyForge"}],["$","meta","10",{"name":"twitter:description","content":"Write beautiful code. Build something real."}],["$","meta","11",{"name":"twitter:image","content":"https://learnruby.shadw.app/og.png"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$9"}},"u":"$@17","b":"mkflSPr6cKJLXhUsJ6nuu"}
+10:null
+9:300
+17:true
+9:C
+b:"$undefined"
+8:"$undefined"
+16:"$undefined"
+11:"$undefined"

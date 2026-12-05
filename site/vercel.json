@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "cleanUrls": true,
+  "fluid": true,
+  "outputDirectory": "."
+}

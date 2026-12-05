@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+public/ruby/
+public/search-index.json
+next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,1105 @@
+{
+ "ruby": "3.3.6",
+ "runs": {
+  "handbook/arrays-hashes": [
+   {
+    "i": 0,
+    "sha": "bdc33f181c",
+    "kind": "run",
+    "status": 0,
+    "output": "{\"apple\"=>2, \"avocado\"=>1, \"banana\"=>1, \"blueberry\"=>1, \"cherry\"=>1}\n{\"a\"=>[\"apple\", \"avocado\", \"apple\"], \"b\"=>[\"banana\", \"blueberry\"], \"c\"=>[\"cherry\"]}\ntrue\n[5, 7, 6, 9]\n0\n2\n\"localhost\"\nnil\n\"apple\"\n5\n\"apple\"\n[\"avocado\", \"banana\"]\n[\"apple\", \"avocado\"]\n{:name=>\"Ann\", :age=>30}"
+   },
+   {
+    "i": 1,
+    "sha": "cdf0728e96",
+    "kind": "run",
+    "status": 0,
+    "output": "[[:x], [:x], [:x]]\n[[:x], [], []]\n{}\n[1]\n0"
+   },
+   {
+    "i": 2,
+    "sha": "338e3efdad",
+    "kind": "run",
+    "status": 0,
+    "output": "nil\nnil\n:found\n:found"
+   },
+   {
+    "i": 3,
+    "sha": "bc63a03980",
+    "kind": "raises",
+    "status": 1,
+    "output": "nil\nmain.rb:3:in `fetch': key not found: :retries (KeyError)\n\tfrom main.rb:3:in `<main>'"
+   }
+  ],
+  "handbook/blocks-iterators": [
+   {
+    "i": 0,
+    "sha": "41c9babfab",
+    "kind": "run",
+    "status": 0,
+    "output": ":no_block\n:done\n[3, 5, 7]\n8\n[0, 20, 0, 40]\n[\"0:a\", \"1:b\"]"
+   },
+   {
+    "i": 1,
+    "sha": "3dd5fb7567",
+    "kind": "run",
+    "status": 0,
+    "output": ":from_proc\n:after_lambda\n[1, nil]\n[1, 2]\n[4, 5]\n2\n2\ntrue\nwrong number of arguments (given 1, expected 2)"
+   },
+   {
+    "i": 2,
+    "sha": "2200d5a4a7",
+    "kind": "run",
+    "status": 0,
+    "output": "3\n10\n5\n3\n[1, 2, 3]\n9"
+   },
+   {
+    "i": 3,
+    "sha": "79f76d3a3c",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:2:in `block in build_validator': unexpected return (LocalJumpError)\n\tfrom main.rb:6:in `<main>'"
+   }
+  ],
+  "handbook/classes-modules": [
+   {
+    "i": 0,
+    "sha": "8e61b2ae5b",
+    "kind": "run",
+    "status": 0,
+    "output": "ann: 20\nbob: 0\n2\n[:<=>, :balance, :deposit, :owner, :secret_code, :to_s]\n[:@owner, :@balance]\nClass\nObject\n[Account, Object]"
+   },
+   {
+    "i": 1,
+    "sha": "08a303c9b9",
+    "kind": "run",
+    "status": 0,
+    "output": "[:from_base, :from_child]\n[:from_base, :from_child]\n[]\nnil\nchild c [1]\nsuper() failed: wrong number of arguments (given 0, expected 1+)"
+   },
+   {
+    "i": 2,
+    "sha": "80c2bb210c",
+    "kind": "run",
+    "status": 0,
+    "output": "(4, 6)\n#<data Point x=1, y=2>\ntrue\ntrue\n{:x=>1, :y=>9}"
+   },
+   {
+    "i": 3,
+    "sha": "fe35192a55",
+    "kind": "raises",
+    "status": 1,
+    "output": "ann\nmain.rb:16:in `<main>': undefined method `name=' for an instance of User (NoMethodError)\n\nu.name = \"bob\"\n ^^^^^^^"
+   }
+  ],
+  "handbook/enumerators": [
+   {
+    "i": 0,
+    "sha": "8a7d977111",
+    "kind": "run",
+    "status": 0,
+    "output": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n[0, 2, 8, 34, 144]\n[[0, 0], [1, 1], [1, 2]]\n10\n20\n20\n30\nStopIteration: iteration reached an end\n10"
+   },
+   {
+    "i": 1,
+    "sha": "e32f18af79",
+    "kind": "run",
+    "status": 0,
+    "output": "[1, 9]\nmap 1\nselect 1\nmap 2\nselect 4\nmap 3\nselect 9\nEnumerator::Lazy\n[2, 4, 6]"
+   },
+   {
+    "i": 2,
+    "sha": "d6cd8ae130",
+    "kind": "raises",
+    "status": 1,
+    "output": "1\n2\nmain.rb:2:in `next': iteration reached an end (StopIteration)\n\tfrom main.rb:2:in `block in <main>'\n\tfrom <internal:numeric>:237:in `times'\n\tfrom main.rb:2:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "7575ff51fe",
+    "kind": "run",
+    "status": 0,
+    "output": "1\n2\ndone"
+   },
+   {
+    "i": 4,
+    "sha": "d5d704bd81",
+    "kind": "run",
+    "status": 0,
+    "output": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]"
+   }
+  ],
+  "handbook/exceptions": [
+   {
+    "i": 0,
+    "sha": "3619ab224b",
+    "kind": "run",
+    "status": 0,
+    "output": "ZeroDivisionError < StandardError < Exception\nKeyError < IndexError < StandardError < Exception\nNoMethodError < NameError < StandardError < Exception\nInterrupt < SignalException < Exception\nSystemExit < Exception\nLoadError < ScriptError < Exception"
+   },
+   {
+    "i": 1,
+    "sha": "b8040d952c",
+    "kind": "run",
+    "status": 0,
+    "output": "attempt 1 failed: timeout\nattempt 2 failed: timeout\nno error on attempt 3\ncleanup after 3 attempt(s)\nAppError: bad config value\ncause: ArgumentError: invalid value for Integer(): \"abc\""
+   },
+   {
+    "i": 2,
+    "sha": "d987a9b97c",
+    "kind": "run",
+    "status": 0,
+    "output": "swallowed SystemExit (status 3)\nthe script kept running; exit was swallowed"
+   },
+   {
+    "i": 3,
+    "sha": "fc0abc0a47",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:2:in `raise': exception class/object expected (TypeError)\n\nraise NotAnError, \"boom\"\n      ^^^^^^^^^^^^^^^^^^\n\tfrom main.rb:2:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "dae9f49a25",
+    "kind": "run",
+    "status": 0,
+    "output": "\"ok on 3\"\ngave up after 2; cause=always"
+   }
+  ],
+  "handbook/fibers": [
+   {
+    "i": 0,
+    "sha": "d45e107202",
+    "kind": "run",
+    "status": 0,
+    "output": "started with 1\n2\nresumed with 10\n:finished\nfalse"
+   },
+   {
+    "i": 1,
+    "sha": "85bf1afa1a",
+    "kind": "run",
+    "status": 0,
+    "output": "A start\nB start\nthread body finished, scheduler runs next\nB done at t=1\nA done at t=2"
+   },
+   {
+    "i": 2,
+    "sha": "cc21ff2856",
+    "kind": "run",
+    "status": 0,
+    "output": "true\nfalse\ntrue\n1\nFiberError: fiber called across threads\n\"r-1\"\nnil"
+   },
+   {
+    "i": 3,
+    "sha": "f149a2fad7",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:3:in `resume': attempt to resume a terminated fiber (FiberError)\n\tfrom main.rb:3:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "15645e9549",
+    "kind": "run",
+    "status": 0,
+    "output": "1\n2\n3\ndone"
+   }
+  ],
+  "handbook/garbage-collection": [
+   {
+    "i": 0,
+    "sha": "8b1f24956e",
+    "kind": "run",
+    "status": 0,
+    "output": "allocated at least 1000 more objects: true\nGC.start increased GC.count: true\npartial GC counted as minor: true\npartial GC counted as major: false\nfreed objects counter never shrinks: true\nhas generational keys: true"
+   },
+   {
+    "i": 1,
+    "sha": "447db49ee8",
+    "kind": "run",
+    "status": 0,
+    "output": "no GC ran while disabled: true\ndisable again returns true (already disabled): true\nenable returns true (was disabled): true\nGC runs again once enabled: true\nlive Widgets while referenced: 3\nlive Widgets after drop and GC: 0"
+   },
+   {
+    "i": 2,
+    "sha": "089d486dc4",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:1:in `<main>': undefined method `memsize_of' for module ObjectSpace (NoMethodError)\n\nputs ObjectSpace.memsize_of(\"hello\")\n                ^^^^^^^^^^^"
+   },
+   {
+    "i": 3,
+    "sha": "8eab99a649",
+    "kind": "run",
+    "status": 0,
+    "output": "Hash keeps entries: 1\nWeakMap lookup while key is alive: :weak\nWeakMap includes key: true\nWeakRef alive right after creation: true"
+   },
+   {
+    "i": 4,
+    "sha": "b28172b1ef",
+    "kind": "run",
+    "status": 0,
+    "output": "many strings: true\none frozen string: true"
+   }
+  ],
+  "handbook/metaprogramming": [
+   {
+    "i": 0,
+    "sha": "d3c0db4ab6",
+    "kind": "run",
+    "status": 0,
+    "output": "\"example.test\"\ntrue\n[:@host, :@port]\n\"hidden\"\n\"example.test\"\n[:host, :host?, :port, :port?]\nfalse\ntrue"
+   },
+   {
+    "i": 1,
+    "sha": "69a1664fc7",
+    "kind": "run",
+    "status": 0,
+    "output": "[1, 2, 3]\n3\n[:sort, :size]\ntrue\nfalse\n3\n\"hi\"\nfalse\nnil"
+   },
+   {
+    "i": 2,
+    "sha": "63f16942a7",
+    "kind": "run",
+    "status": 0,
+    "output": "method added: later\nLoud prepended to Greeter\n\"HELLO ADA!\"\n[Loud, Greeter]\n[\"A\", \"B\"]"
+   },
+   {
+    "i": 3,
+    "sha": "799e121ffe",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:7:in `public_send': private method `delete_everything' called for an instance of Account (NoMethodError)\n\nAccount.new.public_send(action)\n           ^^^^^^^^^^^^\n\tfrom main.rb:7:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "d869d19a41",
+    "kind": "run",
+    "status": 0,
+    "output": "3\n7\n[[:add, [1, 2]], [:add, [3, 4]]]"
+   }
+  ],
+  "handbook/methods": [
+   {
+    "i": 0,
+    "sha": "784445de83",
+    "kind": "run",
+    "status": 0,
+    "output": "[[:req, :title], [:opt, :level], [:rest, :tags], [:keyreq, :owner], [:key, :retries], [:keyrest, :extra], [:block, :on_done]]\n[\"deploy\", :info, [], \"ops\", 3, {}, false]\n[\"deploy\", :warn, [\"a\", \"b\"], \"ops\", 1, {:region=>\"eu\"}, true]"
+   },
+   {
+    "i": 1,
+    "sha": "ee5864f9ba",
+    "kind": "run",
+    "status": 0,
+    "output": "a=x b=5 rest=[6] k=1 blk=given\na=y b=2 rest=[] k=9 blk=none\na=Z b=7 rest=[] k=0 blk=none"
+   },
+   {
+    "i": 2,
+    "sha": "541f96d874",
+    "kind": "run",
+    "status": 0,
+    "output": "[[1], true]\n[[2], true]\n[[3], true]\n[[3, 4], false]"
+   },
+   {
+    "i": 3,
+    "sha": "e82a35c0d1",
+    "kind": "raises",
+    "status": 1,
+    "output": "ann admin=false\nmain.rb:1:in `create_user': wrong number of arguments (given 1, expected 0; required keyword: name) (ArgumentError)\n\tfrom main.rb:7:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "2784448102",
+    "kind": "run",
+    "status": 0,
+    "output": "open\nNoMethodError\n:check\ntrue"
+   }
+  ],
+  "handbook/mixins": [
+   {
+    "i": 0,
+    "sha": "feb4b63899",
+    "kind": "run",
+    "status": 0,
+    "output": "WOOF, PLEASE, HI!\n[Loud, Dog, Polite, Animal, Object]\ntrue\ntrue\ntrue"
+   },
+   {
+    "i": 1,
+    "sha": "6cf861866a",
+    "kind": "run",
+    "status": 0,
+    "output": "true\ntrue\ntrue\n0.9 1.2.10 1.10.0\n1.10.0\n1.10.0\nfalse"
+   },
+   {
+    "i": 2,
+    "sha": "ae9b7372b0",
+    "kind": "run",
+    "status": 0,
+    "output": "[\"anthem\", \"b-side\", \"intro\"]\n[6, 6, 5]\n\"intro\"\n[\"b-side\", \"anthem\"]\ntrue\n[[\"b-side\", \"anthem\"], [\"intro\"]]\n[[\"b-side\", 0], [\"anthem\", 1], [\"intro\", 2]]\n[\"b-side\"]\n17"
+   },
+   {
+    "i": 3,
+    "sha": "69d1ba26a2",
+    "kind": "raises",
+    "status": 1,
+    "output": "true\nmain.rb:16:in `<': comparison of Money with Money failed (ArgumentError)\n\nputs Money.new(100, \"USD\") < Money.new(200, \"EUR\")\n                             ^^^^^^^^^^^^^^^^^^^^^\n\tfrom main.rb:16:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "88ba60d150",
+    "kind": "run",
+    "status": 0,
+    "output": "hello from A\nhello from Class\nfalse\ntrue"
+   }
+  ],
+  "handbook/performance": [
+   {
+    "i": 0,
+    "sha": "bc24b5e9fe",
+    "kind": "run",
+    "status": 0,
+    "output": "+= allocates at least n objects: true\n<< allocates far fewer:          true"
+   },
+   {
+    "i": 1,
+    "sha": "5c1a434241",
+    "kind": "run",
+    "status": 0,
+    "output": "Array#include? comparisons: 1000\nSet#include? comparisons:   1"
+   },
+   {
+    "i": 2,
+    "sha": "1ca11665ba",
+    "kind": "run",
+    "status": 0,
+    "output": "YJIT compiled in: false\nYJIT enabled:     false\nRuby version:     3.3.6"
+   },
+   {
+    "i": 4,
+    "sha": "2aa78245c1",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:1:in `<main>': uninitialized constant Benchmark (NameError)\n\nputs Benchmark.realtime { 1000.times { } }.class\n     ^^^^^^^^^"
+   },
+   {
+    "i": 5,
+    "sha": "3e3917e9cf",
+    "kind": "run",
+    "status": 0,
+    "output": "shovel ok\nplus_equals rejected"
+   }
+  ],
+  "handbook/strings-symbols": [
+   {
+    "i": 0,
+    "sha": "21a5fb5796",
+    "kind": "run",
+    "status": 0,
+    "output": "true\ntrue\nready!\nfalse\ntrue\n[\"A\", \"B\"]\n[:a, :b, :c]\n:ready"
+   },
+   {
+    "i": 1,
+    "sha": "4ba40d63cd",
+    "kind": "run",
+    "status": 0,
+    "output": "ruby!\nruby!\nruby!?\n55\n555\ntotal: 3 items\nno implicit conversion of Integer into String"
+   },
+   {
+    "i": 2,
+    "sha": "031e5ef898",
+    "kind": "run",
+    "status": 0,
+    "output": "9\n14\nUTF-8\n界世 ,olléh\n[104, 195, 169]\nfalse\n[104, 233, 108]"
+   },
+   {
+    "i": 3,
+    "sha": "4fd089a646",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:5:in `label': can't modify frozen String: \"user-\" (FrozenError)\n\tfrom main.rb:8:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "6315948dd9",
+    "kind": "run",
+    "status": 0,
+    "output": "nil\nfast\nfalse\ntrue\nfast"
+   }
+  ],
+  "handbook/threads": [
+   {
+    "i": 0,
+    "sha": "99ea001dbd",
+    "kind": "run",
+    "status": 0,
+    "output": "[[1, 1], [2, 4], [3, 9], [4, 16], [5, 25], [6, 36]]"
+   },
+   {
+    "i": 1,
+    "sha": "75537ea35d",
+    "kind": "run",
+    "status": 0,
+    "output": "two increments, count = 1"
+   },
+   {
+    "i": 2,
+    "sha": "950920c8d3",
+    "kind": "run",
+    "status": 0,
+    "output": "caller saw ArgumentError: worker failed\nnil"
+   },
+   {
+    "i": 3,
+    "sha": "bbc39e8c52",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:3:in `synchronize': deadlock; recursive locking (ThreadError)\n\tfrom main.rb:3:in `inner'\n\tfrom main.rb:2:in `block in outer'\n\tfrom main.rb:2:in `synchronize'\n\tfrom main.rb:2:in `outer'\n\tfrom main.rb:4:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "0c96dad709",
+    "kind": "run",
+    "status": 0,
+    "output": "[1, 4, 9, 16, 25, 36, 49, 64]"
+   }
+  ],
+  "handbook/variables-constants": [
+   {
+    "i": 0,
+    "sha": "221af9c419",
+    "kind": "run",
+    "status": 0,
+    "output": "main.rb:4: warning: already initialized constant MAX_RETRIES\nmain.rb:3: warning: previous definition of MAX_RETRIES was here\n5\n[\"GET\", \"POST\", \"DELETE\"]\nfalse"
+   },
+   {
+    "i": 1,
+    "sha": "c302655870",
+    "kind": "run",
+    "status": 0,
+    "output": "outer\ntop\n[]"
+   },
+   {
+    "i": 2,
+    "sha": "06ea150ec6",
+    "kind": "run",
+    "status": 0,
+    "output": "120.0\n0.5\n\"local-variable\"\nnil\n\"method\"\n\"constant\""
+   },
+   {
+    "i": 3,
+    "sha": "9cc6a1e045",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:4:in `connect': undefined local variable or method `timeout' for main (NameError)\n\n  puts \"connecting with #{timeout}s\"\n                          ^^^^^^^\n\tfrom main.rb:7:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "d102879458",
+    "kind": "raises",
+    "status": 1,
+    "output": "true\nfalse\n[\"admin!\", \"editor\"]\nmain.rb:7:in `<main>': can't modify frozen Array: [\"admin!\", \"editor\"] (FrozenError)"
+   }
+  ],
+  "rails/action-cable": [
+   {
+    "i": 0,
+    "sha": "031f17bbbd",
+    "kind": "run",
+    "status": 0,
+    "output": "[\"helper_that_leaked\", \"speak\", \"subscribed\"]\n[\"{\\\"body\\\":\\\"hello\\\"}\", \"{\\\"body\\\":\\\"again\\\",\\\"at\\\":1}\"]\n[]\nActionCable::SubscriptionAdapter::Test"
+   },
+   {
+    "i": 1,
+    "sha": "760ad99b42",
+    "kind": "run",
+    "status": 0,
+    "output": "Run options: --seed 1\n\n# Running:\n\n.....\n\n\n5 runs, 7 assertions, 0 failures, 0 errors, 0 skips"
+   },
+   {
+    "i": 2,
+    "sha": "d14d9bebe3",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actioncable-8.1.4.1/lib/action_cable/server/broadcasting.rb:53:in `broadcast': undefined method `debug' for nil (NoMethodError)\n\n            server.logger.debug { \"[ActionCable] Broadcasting to #{broadcasting}: #{message.inspect.truncate(300)}\" }\n                         ^^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actioncable-8.1.4.1/lib/action_cable/server/broadcasting.rb:34:in `broadcast'\n\tfrom main.rb:3:in `<main>'"
+   }
+  ],
+  "rails/active-record": [
+   {
+    "i": 0,
+    "sha": "ea4bb35d71",
+    "kind": "run",
+    "status": 0,
+    "output": "3\n\"Dune\"\n[\"Short\", \"Emma\"]\n[\"Emma\"]\n1\nnil\npublished\ntrue\n{\"draft\"=>1, \"published\"=>2}\n1090\n2"
+   },
+   {
+    "i": 1,
+    "sha": "587e607167",
+    "kind": "run",
+    "status": 0,
+    "output": "building the relation:  0\nto_a:                   1\nreuse after load:       1\nfresh each time:        2\ntrue\n{\"title\"=>[\"B0\", \"Changed\"]}\n[\"title\"]"
+   },
+   {
+    "i": 2,
+    "sha": "af474fae1d",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:57:in `attribute_writer_missing': unknown attribute 'titel' for Book. (ActiveModel::UnknownAttributeError)\n\n      raise UnknownAttributeError.new(self, name)\n      ^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:74:in `rescue in _assign_attribute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:67:in `_assign_attribute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:17:in `block in _assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:9:in `each'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:9:in `_assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:34:in `assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/api.rb:81:in `initialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:479:in `initialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/inheritance.rb:76:in `new'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/inheritance.rb:76:in `new'\n\tfrom main.rb:8:in `<main>'\n/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_methods.rb:512:in `method_missing': undefined method `titel=' for an instance of Book (NoMethodError)\nDid you mean?  title=\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_methods.rb:497:in `method_missing'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:69:in `public_send'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:69:in `_assign_attribute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:17:in `block in _assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:9:in `each'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/attribute_assignment.rb:9:in `_assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/attribute_assignment.rb:34:in `assign_attributes'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activemodel-8.1.4.1/lib/active_model/api.rb:81:in `initialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/core.rb:479:in `initialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/inheritance.rb:76:in `new'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/inheritance.rb:76:in `new'\n\tfrom main.rb:8:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "77bba3aa51",
+    "kind": "run",
+    "status": 0,
+    "output": "nil\nnil\nActiveRecord::RecordNotFound: Couldn't find Book with 'id'=999"
+   }
+  ],
+  "rails/associations": [
+   {
+    "i": 0,
+    "sha": "719527cf69",
+    "kind": "run",
+    "status": 0,
+    "output": "Ann\n[\"rails\", \"ruby\"]\n[\"Hello\"]\n1\n2\n[0, 0, 0, 2]"
+   },
+   {
+    "i": 1,
+    "sha": "6f75c229c7",
+    "kind": "run",
+    "status": 0,
+    "output": "posts: 10\nlazy loading (N+1): 11\nincludes:           2\npreload:            2\neager_load (JOIN):  1"
+   },
+   {
+    "i": 2,
+    "sha": "ee7d759fb9",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/validations.rb:87:in `raise_validation_error': Validation failed: Author must exist (ActiveRecord::RecordInvalid)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/validations.rb:54:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:388:in `block in save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:441:in `block (3 levels) in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/transaction.rb:648:in `block in within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/concurrency/null_lock.rb:9:in `synchronize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/transaction.rb:645:in `within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/database_statements.rb:386:in `within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/database_statements.rb:378:in `transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:437:in `block (2 levels) in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/connection_pool.rb:487:in `with_pool_transaction_isolation_level'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:433:in `block in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/connection_pool.rb:459:in `with_connection'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_handling.rb:313:in `with_connection'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:432:in `with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:388:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/suppressor.rb:56:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/persistence.rb:55:in `create!'\n\tfrom main.rb:13:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "141ba60845",
+    "kind": "run",
+    "status": 0,
+    "output": "destroy without dependent: ActiveRecord::InvalidForeignKey\nstrict_loading: ActiveRecord::StrictLoadingViolationError\nAnn"
+   }
+  ],
+  "rails/authentication": [
+   {
+    "i": 0,
+    "sha": "dd8d284d93",
+    "kind": "run",
+    "status": 0,
+    "output": "ada@example.com\ntrue\n60\nfalse\nnil\nfalse\ntrue\n1\nnil\nnil"
+   },
+   {
+    "i": 1,
+    "sha": "af9d41ba03",
+    "kind": "run",
+    "status": 0,
+    "output": "[\"Password is too short (minimum is 12 characters)\"]\n[\"Password is too long\"]\n[\"Password confirmation doesn't match Password\"]"
+   },
+   {
+    "i": 2,
+    "sha": "6583595830",
+    "kind": "run",
+    "status": 0,
+    "output": "ada@example.com\nnil\nnil\nnil"
+   },
+   {
+    "i": 3,
+    "sha": "d9779aac11",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/secure_password.rb:46:in `authenticate_by': One or more password arguments are required (ArgumentError)\n\n        raise ArgumentError, \"One or more password arguments are required\" if passwords.empty?\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\tfrom main.rb:11:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "4c131bd7a6",
+    "kind": "run",
+    "status": 0,
+    "output": "401 Token realm=\"Application\"\n401\nrequest 1: 200 {\"secret\":\"42\"}\nrequest 2: 200 {\"secret\":\"42\"}\nrequest 3: 200 {\"secret\":\"42\"}\nrequest 4: 429 {\"error\":\"slow down\"}\nrequest 5: 429 {\"error\":\"slow down\"}"
+   }
+  ],
+  "rails/background-jobs": [
+   {
+    "i": 0,
+    "sha": "dc62d48a8e",
+    "kind": "run",
+    "status": 0,
+    "output": "before\nHello, Ada?\nafter\nHello, Grace!\nActiveJob::QueueAdapters::InlineAdapter\ndefault"
+   },
+   {
+    "i": 1,
+    "sha": "bf5fdd113e",
+    "kind": "run",
+    "status": 0,
+    "output": "enqueued: 1\nGreetJob\n[\"Ada\"]\nmailers\nHello, Grace"
+   },
+   {
+    "i": 2,
+    "sha": "8be685429f",
+    "kind": "run",
+    "status": 0,
+    "output": "attempt 1 (gone)\ndiscarded SyncJob: record deleted\nattempt 1 (flaky)\nattempt 2 (flaky)\nattempt 3 (flaky)\nretries exhausted: FlakyError: boom\nleft in queue: 0"
+   },
+   {
+    "i": 3,
+    "sha": "e04349c314",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/queue_adapters/inline_adapter.rb:19:in `enqueue_at': Use a queueing backend to enqueue jobs in the future. Read more at https://guides.rubyonrails.org/active_job_basics.html (NotImplementedError)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:105:in `_raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:99:in `block in raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:21:in `block (2 levels) in <module:Instrumentation>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:28:in `block (2 levels) in <module:Logging>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:98:in `raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:87:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/exceptions.rb:161:in `block in retry_job'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/exceptions.rb:159:in `retry_job'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/exceptions.rb:69:in `block in retry_on'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/rescuable.rb:118:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/rescuable.rb:118:in `block in handler_for_rescue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/rescuable.rb:94:in `rescue_with_handler'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/rescuable.rb:167:in `rescue_with_handler'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:53:in `rescue in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:45:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:26:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:26:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:32:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:32:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:7:in `block (2 levels) in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/core_ext/time/zones.rb:65:in `use_zone'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:7:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/i18n-1.15.2/lib/i18n.rb:383:in `with_locale'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:6:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:29:in `block in execute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:27:in `execute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/queue_adapters/inline_adapter.rb:15:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:107:in `_raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:99:in `block in raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:21:in `block (2 levels) in <module:Instrumentation>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:28:in `block (2 levels) in <module:Logging>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:98:in `raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:87:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:53:in `perform_later'\n\tfrom main.rb:12:in `<main>'\nmain.rb:9:in `perform': boom (FlakyError)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:68:in `block in _perform_job'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:67:in `_perform_job'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:44:in `_perform_job'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:51:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:26:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:26:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:32:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:32:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:7:in `block (2 levels) in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/core_ext/time/zones.rb:65:in `use_zone'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:7:in `block in perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/i18n-1.15.2/lib/i18n.rb:383:in `with_locale'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution_state.rb:6:in `perform_now'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:29:in `block in execute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/execution.rb:27:in `execute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/queue_adapters/inline_adapter.rb:15:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:107:in `_raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:99:in `block in raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:21:in `block (2 levels) in <module:Instrumentation>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:28:in `block (2 levels) in <module:Logging>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:98:in `raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:87:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:53:in `perform_later'\n\tfrom main.rb:12:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "480ffc4bd5",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/serializers.rb:33:in `serialize': Unsupported argument type: Object (ActiveJob::SerializationError)\n\n        raise SerializationError.new(\"Unsupported argument type: #{argument.class.name}\") unless serializer\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/arguments.rb:74:in `serialize_argument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/arguments.rb:35:in `block in serialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/arguments.rb:35:in `map'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/arguments.rb:35:in `serialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/core.rb:201:in `serialize_arguments'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/core.rb:189:in `serialize_arguments_if_needed'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/core.rb:124:in `serialize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/queue_adapters/test_adapter.rb:44:in `job_to_hash'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/queue_adapters/test_adapter.rb:29:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:107:in `_raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:99:in `block in raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:121:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:34:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `block in instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications/instrumenter.rb:58:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:210:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:33:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/instrumentation.rb:21:in `block (2 levels) in <module:Instrumentation>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:41:in `tag_logger'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/logging.rb:28:in `block (2 levels) in <module:Logging>'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `instance_exec'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:130:in `block in run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:141:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:98:in `raw_enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:87:in `enqueue'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activejob-8.1.4.1/lib/active_job/enqueuing.rb:53:in `perform_later'\n\tfrom main.rb:9:in `<main>'"
+   }
+  ],
+  "rails/caching": [
+   {
+    "i": 0,
+    "sha": "fded052cf9",
+    "kind": "run",
+    "status": 0,
+    "output": "\"report v1\"\n\"report v1\"\nblock ran 1 time(s)\nfalse\n\"report v2\"\nblock ran 2 time(s)\nnil\ntrue\ntrue\nfalse\n1\n2\n{\"x\"=>\"X\", \"y\"=>\"Y\"}\n{\"x\"=>\"X\"}"
+   },
+   {
+    "i": 1,
+    "sha": "018ff6ca15",
+    "kind": "run",
+    "status": 0,
+    "output": "posts/1\n20260101120000000000\nposts/1-20260101120000000000\n\"<html for v1>\"\n20260101120100000000\nnil\n\"<html for v2>\"\nusers/1/profile"
+   },
+   {
+    "i": 2,
+    "sha": "1526ebe9b7",
+    "kind": "run",
+    "status": 0,
+    "output": "nil\nfalse\n{\"list\"=>[1, 2]}\nActiveSupport::Cache::MemoryStore\nActiveSupport::Cache::NullStore\n5"
+   },
+   {
+    "i": 3,
+    "sha": "a69054f626",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:5:in `block in <main>': wrong number of arguments (given 2, expected 0) (ArgumentError)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:1120:in `block in save_block_result_to_cache'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:1091:in `block in _instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:212:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:1090:in `_instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:1067:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:1119:in `save_block_result_to_cache'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/cache.rb:481:in `fetch'\n\tfrom main.rb:6:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "3166898306",
+    "kind": "run",
+    "status": 0,
+    "output": "<h1>First</h1>\n<h1>First</h1>\n<h1>Edited</h1>"
+   }
+  ],
+  "rails/controllers": [
+   {
+    "i": 0,
+    "sha": "9cb7f3a84a",
+    "kind": "run",
+    "status": 0,
+    "output": "[200, \"[{\\\"id\\\":1,\\\"title\\\":\\\"First\\\"}]\", \"articles#index\"]\n[401, \"\"]\n[201, \"{\\\"title\\\":\\\"T\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\"]\n[301, \"http://example.org/articles\"]\n[410, \"\"]"
+   },
+   {
+    "i": 1,
+    "sha": "dca99d60bf",
+    "kind": "run",
+    "status": 0,
+    "output": "[404, \"{\\\"error\\\":\\\"widget 7 does not exist\\\"}\"]\n[400, \"{\\\"error\\\":\\\"param is missing or the value is empty or invalid: widget\\\"}\"]"
+   },
+   {
+    "i": 2,
+    "sha": "f4614cca5c",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/strong_parameters.rb:334:in `to_h': unable to convert unpermitted parameters to hash (ActionController::UnfilteredParameters)\n\n        raise UnfilteredParameters\n              ^^^^^^^^^^^^^^^^^^^^\n\tfrom main.rb:6:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "6fe0bc362f",
+    "kind": "run",
+    "status": 0,
+    "output": "#<ActionController::Parameters {\"name\"=>\"Ada\"} permitted: true>\n#<ActionController::Parameters {\"name\"=>\"Ada\"} permitted: true>\nexpect  -> ActionController::ParameterMissing\nrequire -> NoMethodError"
+   }
+  ],
+  "rails/deployment": [
+   {
+    "i": 4,
+    "sha": "7a1616824d",
+    "kind": "run",
+    "status": 0,
+    "output": "RAILS_ENV=\"production\" RACK_ENV=\"staging\" -> production\nRAILS_ENV=nil RACK_ENV=\"staging\" -> staging\nRAILS_ENV=nil RACK_ENV=nil -> development"
+   },
+   {
+    "i": 5,
+    "sha": "72a27ab8a9",
+    "kind": "run",
+    "status": 0,
+    "output": "200\ntext/html; charset=utf-8\ntrue"
+   },
+   {
+    "i": 6,
+    "sha": "3099294641",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/railties-8.1.4.1/lib/rails/application/configuration.rb:543:in `secret_key_base=': Missing `secret_key_base` for 'production' environment, set this string with `bin/rails credentials:edit` (ArgumentError)\n\n          raise ArgumentError, \"Missing `secret_key_base` for '#{Rails.env}' environment, set this string with `bin/rails credentials:edit`\"\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/railties-8.1.4.1/lib/rails/application/configuration.rb:525:in `secret_key_base'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/railties-8.1.4.1/lib/rails/application.rb:476:in `secret_key_base'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/railties-8.1.4.1/lib/rails/railtie.rb:225:in `public_send'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/railties-8.1.4.1/lib/rails/railtie.rb:225:in `method_missing'\n\tfrom main.rb:13:in `<main>'"
+   },
+   {
+    "i": 7,
+    "sha": "b0b6b58537",
+    "kind": "run",
+    "status": 0,
+    "output": "production\n128"
+   }
+  ],
+  "rails/migrations": [
+   {
+    "i": 0,
+    "sha": "ebfbb4398d",
+    "kind": "run",
+    "status": 0,
+    "output": "version before: 0\nversion after:  20260102000000\ncolumns: [\"id\", \"title\", \"pages\", \"created_at\", \"updated_at\", \"isbn\"]\nindexes: [[[\"isbn\"], false], [[\"title\"], true]]\napplied: [20260101000000, 20260102000000]\nafter rollback: 20260101000000, columns [\"id\", \"title\", \"pages\", \"created_at\", \"updated_at\"]\ntable exists after migrating to 0: false"
+   },
+   {
+    "i": 1,
+    "sha": "e5acc7b25b",
+    "kind": "run",
+    "status": 0,
+    "output": "\"anonymous\"\n[[\"id\", nil], [\"email\", nil], [\"name\", \"anonymous\"]]\nfalse"
+   },
+   {
+    "i": 2,
+    "sha": "afebdfdc78",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration/command_recorder.rb:119:in `inverse_of':  (ActiveRecord::IrreversibleMigration)\n\nThis migration uses execute, which is not automatically reversible.\nTo make the migration reversible you can either:\n1. Define #up and #down methods in place of the #change method.\n2. Use the #reversible method to define reversible behavior.\n\n\n\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration/command_recorder.rb:99:in `record'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration/command_recorder.rb:131:in `execute'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration/default_strategy.rb:10:in `method_missing'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:1061:in `block in method_missing'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:1027:in `block in say_with_time'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/benchmark.rb:17:in `realtime'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:1027:in `say_with_time'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:1050:in `method_missing'\n\tfrom main.rb:8:in `change'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:994:in `block in exec_migration'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration/command_recorder.rb:87:in `revert'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:866:in `block in revert'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:1036:in `suppress_messages'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:865:in `revert'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:994:in `exec_migration'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:980:in `block (2 levels) in migrate'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/benchmark.rb:17:in `realtime'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:979:in `block in migrate'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/connection_pool.rb:459:in `with_connection'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/migration.rb:978:in `migrate'\n\tfrom main.rb:12:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "be54153151",
+    "kind": "run",
+    "status": 0,
+    "output": "[\"hello-world\"]"
+   }
+  ],
+  "rails/mvc-architecture": [
+   {
+    "i": 0,
+    "sha": "422aade540",
+    "kind": "run",
+    "status": 0,
+    "output": "200\n<h1>Hello MVC</h1>\nrack: middleware in  GET /notes/1\nrouter: matched /notes/1\ncontroller: NotesController#show\nmodel: Note loaded from the database\nview: ERB rendered\nrack: middleware out 200"
+   },
+   {
+    "i": 1,
+    "sha": "ff973b71ab",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/http/request.rb:101:in `rescue in controller_class_for': uninitialized constant GhostsController (ActionDispatch::MissingController)\n\n            raise MissingController.new(error.message, error.name)\n            ^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/http/request.rb:97:in `controller_class_for'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/http/request.rb:90:in `controller_class'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:61:in `controller'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:48:in `serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in `block in serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in `block in recognize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in `each'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in `recognize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in `serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in `call'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/rack-3.2.9/lib/rack/mock_request.rb:76:in `request'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/rack-3.2.9/lib/rack/mock_request.rb:49:in `get'\n\tfrom main.rb:8:in `<main>'\n/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/inflector/methods.rb:290:in `constantize': uninitialized constant GhostsController (NameError)\n\n      Object.const_get(camel_cased_word)\n            ^^^^^^^^^^\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/core_ext/string/inflections.rb:74:in `constantize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/http/request.rb:98:in `controller_class_for'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/http/request.rb:90:in `controller_class'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:61:in `controller'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:48:in `serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:35:in `block in serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:86:in `block in recognize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in `each'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:66:in `recognize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/journey/router.rb:31:in `serve'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:906:in `call'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/rack-3.2.9/lib/rack/mock_request.rb:76:in `request'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/rack-3.2.9/lib/rack/mock_request.rb:49:in `get'\n\tfrom main.rb:8:in `<main>'"
+   }
+  ],
+  "rails/rest-apis": [
+   {
+    "i": 0,
+    "sha": "a792a5d5ae",
+    "kind": "run",
+    "status": 0,
+    "output": "GET /posts(.:format) posts#index\nPOST /posts(.:format) posts#create\nGET /posts/:id(.:format) posts#show\n[]\nfalse\n200 [{\"id\":1,\"title\":\"Hello\"}]\n200 {\"id\":1,\"title\":\"Hello\"}\n404 {\"error\":\"not found\"}\n201 {\"id\":2,\"title\":\"New\"}\n422 {\"errors\":[\"title can't be blank\"]}"
+   },
+   {
+    "i": 1,
+    "sha": "59c78f6cd7",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/strong_parameters.rb:533:in `require': param is missing or the value is empty or invalid: post (ActionController::ParameterMissing)\n\tfrom main.rb:4:in `<main>'"
+   },
+   {
+    "i": 2,
+    "sha": "fd3f59d59f",
+    "kind": "run",
+    "status": 0,
+    "output": "400 {\"error\":\"missing parameter\",\"param\":\"post\"}\n201 {\"title\":\"ok\"}"
+   },
+   {
+    "i": 3,
+    "sha": "4de58e7e09",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:172:in `render': Render and/or redirect were called multiple times in this action. Please note that you may only call render OR redirect, and at most once per action. Also note that neither redirect nor render terminate execution of the action, so if you want to exit an action after redirecting, you need to do something like \"redirect_to(...); return\". (AbstractController::DoubleRenderError)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:31:in `block (2 levels) in render'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/benchmark.rb:17:in `realtime'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:31:in `block in render'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:100:in `cleanup_view_runtime'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:30:in `render'\n\tfrom main.rb:6:in `show'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/basic_implicit_render.rb:8:in `send_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:221:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rendering.rb:199:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:267:in `block in process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/callbacks.rb:101:in `run_callbacks'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/abstract_controller/callbacks.rb:266:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/rescue.rb:36:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:76:in `block in process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/notifications.rb:212:in `instrument'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/instrumentation.rb:75:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal/params_wrapper.rb:259:in `process_action'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/abstract_controller/base.rb:154:in `process'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:252:in `dispatch'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_controller/metal.rb:319:in `block in action'\n\tfrom main.rb:11:in `<main>'"
+   },
+   {
+    "i": 4,
+    "sha": "6be18a93ee",
+    "kind": "run",
+    "status": 0,
+    "output": "200\n304\n\"\""
+   }
+  ],
+  "rails/routing": [
+   {
+    "i": 0,
+    "sha": "91d78cf0b5",
+    "kind": "run",
+    "status": 0,
+    "output": "GET    /                          posts#index\nPOST   /posts/:id/publish         posts#publish\nGET    /posts/archived            posts#archived\nGET    /posts/:post_id/comments   comments#index\nPOST   /posts/:post_id/comments   comments#create\nGET    /posts                     posts#index\nPOST   /posts                     posts#create\nGET    /posts/new                 posts#new\nGET    /posts/:id/edit            posts#edit\nGET    /posts/:id                 posts#show\nPATCH  /posts/:id                 posts#update\nPUT    /posts/:id                 posts#update\nDELETE /posts/:id                 posts#destroy\nGET    /admin/posts               admin/posts#index\nGET    /p/:slug                   pages#show\nGET    /session/new               sessions#new\nDELETE /session                   sessions#destroy\nPOST   /session                   sessions#create"
+   },
+   {
+    "i": 1,
+    "sha": "85c1786936",
+    "kind": "run",
+    "status": 0,
+    "output": "{:controller=>\"posts\", :action=>\"publish\", :id=>\"3\"}\n{:controller=>\"pages\", :action=>\"show\", :slug=>\"hello-world\"}\n/posts/2/publish\n/p/x-y\n/posts?page=2&q=a+b\nhttp://example.com/posts/1#c\nActionController::RoutingError: No route matches \"/p/Hello_1\""
+   },
+   {
+    "i": 2,
+    "sha": "bcdcc97b75",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:267:in `raise_generation_error': No route matches {:action=>\"show\", :controller=>\"posts\", :id=>nil}, missing required keys: [:id] (ActionController::UrlGenerationError)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:237:in `block in optimized_helper'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:252:in `block in parameterize_args'\n\tfrom <internal:numeric>:237:in `times'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:249:in `parameterize_args'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:236:in `optimized_helper'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:215:in `call'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/actionpack-8.1.4.1/lib/action_dispatch/routing/route_set.rb:343:in `block in define_url_helper'\n\tfrom main.rb:8:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "8580a5e650",
+    "kind": "run",
+    "status": 0,
+    "output": "{:controller=>\"pages\", :action=>\"show\", :name=>\"new\"}\n{:controller=>\"posts\", :action=>\"new\"}"
+   }
+  ],
+  "rails/testing": [
+   {
+    "i": 0,
+    "sha": "f6dd5745b8",
+    "kind": "run",
+    "status": 0,
+    "output": "Run options: --seed 1\n\n# Running:\n\n..F.S\n\n\n  1) Failure:\nCartTest#test_wrong_expectation,_on_purpose [cart_test.rb:29]:\nExpected: 200\n  Actual: 150\n\n5 runs, 4 assertions, 1 failures, 0 errors, 1 skips\n\nYou have skipped tests. Run with --verbose for details."
+   },
+   {
+    "i": 1,
+    "sha": "3a3de391fc",
+    "kind": "run",
+    "status": 0,
+    "output": "Run options: --seed 1\n\n# Running:\n\n...\n\n\n3 runs, 7 assertions, 0 failures, 0 errors, 0 skips"
+   },
+   {
+    "i": 2,
+    "sha": "85d1dc5c9c",
+    "kind": "run",
+    "status": 0,
+    "output": "Run options: --seed 1\n\n# Running:\n\n..\n\n\n2 runs, 3 assertions, 0 failures, 0 errors, 0 skips"
+   },
+   {
+    "i": 3,
+    "sha": "73020a3635",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/testing/declarative.rb:16:in `test': test_adds_up_prices is already defined in CartTest (RuntimeError)\n\tfrom main.rb:9:in `<class:CartTest>'\n\tfrom main.rb:4:in `<main>'"
+   }
+  ],
+  "rails/validations": [
+   {
+    "i": 0,
+    "sha": "f09e824ed7",
+    "kind": "run",
+    "status": 0,
+    "output": "false\nEmail is not an email\nName is too short (minimum is 2 characters)\nAge must be greater than or equal to 18\nRole is not included in the list\n[\"is not an email\"]\n[{:error=>:greater_than_or_equal_to, :value=>12, :count=>18}]\n[:too_short]\nfalse\nEmail has already been taken\ntrue"
+   },
+   {
+    "i": 1,
+    "sha": "9f63f48fd5",
+    "kind": "run",
+    "status": 0,
+    "output": "true\nfalse\n[\"Card token can't be blank\"]\ntrue\nfalse\n[\"Plan is not included in the list\"]"
+   },
+   {
+    "i": 2,
+    "sha": "4b3717e30b",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/validations.rb:87:in `raise_validation_error': Validation failed: Email can't be blank (ActiveRecord::RecordInvalid)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/validations.rb:54:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:388:in `block in save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:441:in `block (3 levels) in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/transaction.rb:648:in `block in within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activesupport-8.1.4.1/lib/active_support/concurrency/null_lock.rb:9:in `synchronize'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/transaction.rb:645:in `within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/database_statements.rb:386:in `within_new_transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/database_statements.rb:378:in `transaction'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:437:in `block (2 levels) in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/connection_pool.rb:487:in `with_pool_transaction_isolation_level'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:433:in `block in with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_adapters/abstract/connection_pool.rb:459:in `with_connection'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/connection_handling.rb:313:in `with_connection'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:432:in `with_transaction_returning_status'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/transactions.rb:388:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/suppressor.rb:56:in `save!'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/gems/3.3.0/gems/activerecord-8.1.4.1/lib/active_record/persistence.rb:55:in `create!'\n\tfrom main.rb:11:in `<main>'"
+   },
+   {
+    "i": 3,
+    "sha": "cea15b2046",
+    "kind": "run",
+    "status": 0,
+    "output": "valid?: false\n[\"Email has already been taken\"]\ndatabase said no: ActiveRecord::RecordNotUnique\nfalse"
+   }
+  ],
+  "rails/views": [
+   {
+    "i": 0,
+    "sha": "412bbe9c18",
+    "kind": "run",
+    "status": 0,
+    "output": "<h1>Posts</h1>\n<ul>\n  <li>Hello &lt;b&gt;world&lt;/b&gt;</li>\n  <li>Q&amp;A</li>\n</ul>\n<p><i>raw html</i></p>\n<p><span class=\"badge big\">x &amp; y</span></p>\n<p><a href=\"/\">Home</a></p>\n<p>$1,234.50 | 2 posts | hello won...</p>"
+   },
+   {
+    "i": 1,
+    "sha": "45d28605ab",
+    "kind": "run",
+    "status": 0,
+    "output": "200\ntext/html; charset=utf-8\n<main>\n<h1>All &lt;posts&gt;</h1>\n<li>A &amp; B</li>\n<li>C</li>\n\n<p>DONE!</p>\n\n</main>"
+   },
+   {
+    "i": 3,
+    "sha": "1f0d200b38",
+    "kind": "raises",
+    "status": 1,
+    "output": "ActionView::Template::Error: undefined method `name' for nil"
+   },
+   {
+    "i": 4,
+    "sha": "adb18b67e2",
+    "kind": "run",
+    "status": 0,
+    "output": "&lt;script&gt;alert(1)&lt;/script&gt;\n<script>alert(1)</script>\n\"alert(1)\""
+   }
+  ],
+  "stack/ruby-and-node": [
+   {
+    "i": 0,
+    "sha": "97951a4fc5",
+    "kind": "run",
+    "status": 0,
+    "output": "200\napplication/json\n{\"products\"=>[{\"id\"=>1, \"name\"=>\"Keyboard\", \"price_cents\"=>4900}]}\n404"
+   },
+   {
+    "i": 1,
+    "sha": "721bd7d17c",
+    "kind": "run",
+    "status": 0,
+    "output": "no token: 401 {\"error\":\"unauthorized\"}\nwith token: 200 {\"id\":2,\"name\":\"Mouse\",\"price_cents\":2500}\nCORS header: http://localhost:3000\nmissing: 404 {\"error\":\"not_found\"}\npreflight: 204 GET, POST | authorization, content-type\npreflight from stranger: 204 allow-origin=nil"
+   },
+   {
+    "i": 4,
+    "sha": "2832200726",
+    "kind": "run",
+    "status": 0,
+    "output": "[[], []]\n[[\"price_cents\"], [\"id\", \"price_cents\"]]"
+   },
+   {
+    "i": 5,
+    "sha": "1cce01843e",
+    "kind": "run",
+    "status": 0,
+    "output": "200 application/json {\"products\":[{\"id\":1,\"name\":\"Keyboard\",\"price_cents\":4900}]}\n401 {\"error\":\"unauthorized\"}\nserver stopped"
+   },
+   {
+    "i": 6,
+    "sha": "522b5672ca",
+    "kind": "run",
+    "status": 0,
+    "output": "preflight status: 404\nallow-origin header present? false"
+   },
+   {
+    "i": 7,
+    "sha": "c5a1a3a831",
+    "kind": "raises",
+    "status": 1,
+    "output": "/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `initialize': Failed to open TCP connection to 127.0.0.1:1 (Connection refused - connect(2) for \"127.0.0.1\" port 1) (Errno::ECONNREFUSED)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `open'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `block in connect'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/timeout.rb:186:in `block in timeout'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/timeout.rb:193:in `timeout'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1601:in `connect'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1580:in `do_start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1569:in `start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1029:in `start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:822:in `get_response'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:803:in `get'\n\tfrom main.rb:2:in `<main>'\n/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `initialize': Connection refused - connect(2) for \"127.0.0.1\" port 1 (Errno::ECONNREFUSED)\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `open'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1603:in `block in connect'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/timeout.rb:186:in `block in timeout'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/timeout.rb:193:in `timeout'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1601:in `connect'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1580:in `do_start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1569:in `start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:1029:in `start'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:822:in `get_response'\n\tfrom /opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/net/http.rb:803:in `get'\n\tfrom main.rb:2:in `<main>'"
+   }
+  ],
+  "stack/ruby-tooling": [
+   {
+    "i": 0,
+    "sha": "ce03847f6a",
+    "kind": "run",
+    "status": 0,
+    "output": "true\nfalse\ntrue\n3.1.9: false\n3.2.0: true\n3.9.9: true\n4.0.0: false\nfalse\n3.3.6"
+   },
+   {
+    "i": 1,
+    "sha": "549ee1dede",
+    "kind": "run",
+    "status": 0,
+    "output": "bundle lock exit: 0\nGEM\n  remote: https://rubygems.org/\n  specs:\n    rack (3.2.9)\n    rake (13.1.0)\n\nPLATFORMS\n  ruby\n  x86_64-linux\n\nDEPENDENCIES\n  rack (~> 3.2)\n  rake (~> 13.1)\n\nRUBY VERSION\n  ruby 3.3.6\n\nBUNDLED WITH\n  4.0.18"
+   },
+   {
+    "i": 2,
+    "sha": "53ae08c3ad",
+    "kind": "run",
+    "status": 0,
+    "output": "$ rake\nprepare\ncompile\n$ rake -T\nrake compile              # Compile assets (depends on prepare)\nrake db:migrate[version]  # Pretend to migrate\nrake prepare              # Create the build directory\n$ rake db:migrate[42]\nprepare\nmigrate to 42\n$ rake compile prepare\nprepare\ncompile"
+   },
+   {
+    "i": 3,
+    "sha": "e7e75549d7",
+    "kind": "run",
+    "status": 0,
+    "output": "2 runs, 2 assertions, 0 failures, 0 errors, 0 skips\nexit: 0"
+   },
+   {
+    "i": 4,
+    "sha": "dac283ab43",
+    "kind": "run",
+    "status": 0,
+    "output": "0\n1\nrack\n3"
+   },
+   {
+    "i": 5,
+    "sha": "dae64b4411",
+    "kind": "raises",
+    "status": 1,
+    "output": "<internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require': cannot load such file -- definitely_not_installed_gem (LoadError)\n\tfrom <internal:/opt/rbenv/versions/3.3.6/lib/ruby/3.3.0/rubygems/core_ext/kernel_require.rb>:136:in `require'\n\tfrom main.rb:1:in `<main>'"
+   },
+   {
+    "i": 6,
+    "sha": "c357ad6f52",
+    "kind": "run",
+    "status": 0,
+    "output": "falling back: cannot load such file -- optional_json_accelerator"
+   }
+  ],
+  "stack/service-boundaries": [
+   {
+    "i": 0,
+    "sha": "a4823da581",
+    "kind": "run",
+    "status": 0,
+    "output": "sync call gave up: Timeout::Error\ncaller continues immediately; queued: 1"
+   },
+   {
+    "i": 1,
+    "sha": "1bc7f27fc4",
+    "kind": "run",
+    "status": 0,
+    "output": "{:charge_id=>\"ch_1\", :cents=>500}\n{:charge_id=>\"ch_1\", :cents=>500, :replayed=>true}\ncharges recorded: 1\nconflict: key k-1 reused with different parameters"
+   },
+   {
+    "i": 2,
+    "sha": "44c683a6f1",
+    "kind": "run",
+    "status": 0,
+    "output": "orders: 3, unsent events: 3\nevent 1: book (order 1)\nevent 2: lamp (order 2)\nevent 3: desk (order 3)\nunsent events now: 0"
+   },
+   {
+    "i": 3,
+    "sha": "20739b43a0",
+    "kind": "run",
+    "status": 0,
+    "output": "event 1 -> ok\nevent 1 -> duplicate\nevent 2 -> ok\n[\"shipped book\", \"shipped lamp\"]"
+   },
+   {
+    "i": 4,
+    "sha": "382e7f78f4",
+    "kind": "run",
+    "status": 0,
+    "output": "publish failed: broker unreachable\norders in db: 1\nevents published: 0"
+   },
+   {
+    "i": 5,
+    "sha": "bae77cabeb",
+    "kind": "raises",
+    "status": 1,
+    "output": "main.rb:9:in `+': String can't be coerced into Integer (TypeError)\n\n    total += m[:qty] * 10\n             ^^^^^^^^^^^^\n\tfrom main.rb:9:in `block in <main>'"
+   },
+   {
+    "i": 6,
+    "sha": "8b3c4a1732",
+    "kind": "run",
+    "status": 0,
+    "output": "total: 70\ndead letters: [{:id=>2, :qty=>\"two\"}]"
+   }
+  ]
+ }
+}

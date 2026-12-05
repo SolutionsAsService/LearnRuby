@@ -1,0 +1,290 @@
+[
+ {
+  "id": "fizzbuzz-list",
+  "title": "FizzBuzz list",
+  "level": 1,
+  "topic": "methods",
+  "instructions": "Define `fizzbuzz(n)` that returns an Array of Strings for the numbers `1..n`.\n\n- Multiples of 3 become `\"Fizz\"`, multiples of 5 become `\"Buzz\"`, multiples of both become `\"FizzBuzz\"`.\n- Every other number becomes its decimal string, e.g. `\"4\"`.\n- `fizzbuzz(0)` and negative `n` return `[]`.",
+  "starter": "def fizzbuzz(n)\n  raise NotImplementedError, \"write fizzbuzz\"\nend\n",
+  "tests": "check \"first five\" do\n  eq(fizzbuzz(5), [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"])\nend\ncheck \"multiple of 15\" do\n  eq(fizzbuzz(15).last, \"FizzBuzz\")\nend\ncheck \"multiple of 3 later in the list\" do\n  eq(fizzbuzz(6)[5], \"Fizz\")\nend\ncheck \"length equals n\" do\n  eq(fizzbuzz(30).size, 30)\nend\ncheck \"single element\" do\n  eq(fizzbuzz(1), [\"1\"])\nend\ncheck \"zero and negative give an empty array\" do\n  eq(fizzbuzz(0), [])\n  eq(fizzbuzz(-3), [])\nend\n",
+  "hints": [
+   "Build the result with a range and `map`; each number becomes either a string or its own `to_s`.",
+   "Test the multiple of 15 first (or build the word by concatenation), otherwise `15` would print only `Fizz`.",
+   "`(1..n).map { |i| ... }` with a `case`/`if` chain: `i % 15 == 0` -> `\"FizzBuzz\"`, `i % 3 == 0` -> `\"Fizz\"`, `i % 5 == 0` -> `\"Buzz\"`, else `i.to_s`."
+  ],
+  "solution": "def fizzbuzz(n)\n  (1..n).map do |i|\n    if (i % 15).zero? then \"FizzBuzz\"\n    elsif (i % 3).zero? then \"Fizz\"\n    elsif (i % 5).zero? then \"Buzz\"\n    else i.to_s\n    end\n  end\nend\n",
+  "explain": "A range plus `map` turns the loop into one expression with no mutable accumulator. Checking 15 first (or using `3`/`5` conditions in an order that covers it) keeps the combined case from being swallowed by `Fizz`. For `n <= 0` the range is empty, so `[]` falls out for free."
+ },
+ {
+  "id": "word-count",
+  "title": "Word count",
+  "level": 1,
+  "topic": "arrays-hashes",
+  "instructions": "Define `word_count(text)` returning a Hash mapping each word to how many times it occurs.\n\n- A word is a run of the letters `a-z`, ignoring case; keys are lowercase Strings.\n- Punctuation, digits and whitespace only separate words and are never part of a key.\n- No words (empty string, only spaces) returns `{}`.",
+  "starter": "def word_count(text)\n  raise NotImplementedError, \"write word_count\"\nend\n",
+  "tests": "check \"counts repeated words\" do\n  eq(word_count(\"the cat the hat\"), { \"the\" => 2, \"cat\" => 1, \"hat\" => 1 })\nend\ncheck \"case-insensitive\" do\n  eq(word_count(\"The the THE\"), { \"the\" => 3 })\nend\ncheck \"punctuation is dropped\" do\n  eq(word_count(\"Hello, world! Hello.\"), { \"hello\" => 2, \"world\" => 1 })\nend\ncheck \"digits separate words\" do\n  eq(word_count(\"a1b\"), { \"a\" => 1, \"b\" => 1 })\nend\ncheck \"empty and blank strings\" do\n  eq(word_count(\"\"), {})\n  eq(word_count(\"   \"), {})\nend\n",
+  "hints": [
+   "Normalise the text first so `The` and `the` are the same key.",
+   "A word is a run of letters `a-z`; `String#scan` with a regex returns all of them as an array.",
+   "`text.downcase.scan(/[a-z]+/)` gives the words; `Array#tally` counts them into a Hash."
+  ],
+  "solution": "def word_count(text)\n  text.downcase.scan(/[a-z]+/).tally\nend\n",
+  "explain": "Lowercasing before scanning makes the keys case-insensitive, and the regex discards punctuation and digits in one pass. `tally` is the built-in counting idiom and replaces a hand-written `Hash.new(0)` loop. An empty or punctuation-only string simply has no matches, so the result is `{}`."
+ },
+ {
+  "id": "snake-case",
+  "title": "snake_case converter",
+  "level": 1,
+  "topic": "strings-symbols",
+  "instructions": "Define `snake_case(str)` that converts a camelCase or PascalCase identifier to snake_case.\n\n- `snake_case(\"HelloWorld\")` returns `\"hello_world\"`; `snake_case(\"userID\")` returns `\"user_id\"`.\n- An underscore goes between a lowercase letter or digit and a following uppercase letter.\n- A string that is already lowercase (or empty) is returned unchanged.\n- Do not modify the argument; return a new String.",
+  "starter": "def snake_case(str)\n  raise NotImplementedError, \"write snake_case\"\nend\n",
+  "tests": "check \"PascalCase\" do\n  eq(snake_case(\"HelloWorld\"), \"hello_world\")\nend\ncheck \"camelCase with several words\" do\n  eq(snake_case(\"helloWorldFoo\"), \"hello_world_foo\")\nend\ncheck \"trailing acronym\" do\n  eq(snake_case(\"userID\"), \"user_id\")\nend\ncheck \"digit before capital\" do\n  eq(snake_case(\"version2Beta\"), \"version2_beta\")\nend\ncheck \"already lowercase and empty\" do\n  eq(snake_case(\"hello\"), \"hello\")\n  eq(snake_case(\"\"), \"\")\nend\ncheck \"argument is not mutated\" do\n  s = +\"FooBar\"\n  snake_case(s)\n  eq(s, \"FooBar\")\nend\n",
+  "hints": [
+   "Every boundary you must mark is a lowercase letter or digit followed by an uppercase letter.",
+   "`gsub` with a regex that captures both sides lets you re-insert them with a `_` between: use back-references `'\\1'` and `'\\2'`.",
+   "`str.gsub(/([a-z\\d])([A-Z])/, '\\1_\\2').downcase`"
+  ],
+  "solution": "def snake_case(str)\n  str.gsub(/([a-z\\d])([A-Z])/, '\\1_\\2').downcase\nend\n",
+  "explain": "The regex finds each lower-to-upper boundary and the replacement re-inserts both captured characters around an underscore. Downcasing at the end handles the capitals in one step. Strings with no boundary, including the empty string, pass through unchanged."
+ },
+ {
+  "id": "price-with-tax",
+  "title": "Constants and default arguments",
+  "level": 1,
+  "topic": "variables-constants",
+  "instructions": "Define the constant `DEFAULT_TAX_RATE` equal to `0.2`, and the method `price_with_tax(cents, rate = DEFAULT_TAX_RATE)`.\n\n- `cents` is an Integer price in cents; the method returns the price plus tax as an Integer, rounded to the nearest cent.\n- `price_with_tax(1000)` returns `1200`; `price_with_tax(1000, 0.5)` returns `1500`.\n- A rate of `0` returns the price unchanged.\n- A negative `cents` raises `ArgumentError`.",
+  "starter": "DEFAULT_TAX_RATE = nil\n\ndef price_with_tax(cents, rate = DEFAULT_TAX_RATE)\n  raise NotImplementedError, \"write price_with_tax\"\nend\n",
+  "tests": "check \"constant value\" do\n  eq(DEFAULT_TAX_RATE, 0.2)\nend\ncheck \"default rate\" do\n  eq(price_with_tax(1000), 1200)\nend\ncheck \"rounds to the nearest cent\" do\n  eq(price_with_tax(999), 1199)\nend\ncheck \"custom rate overrides the default\" do\n  eq(price_with_tax(1000, 0.5), 1500)\n  eq(price_with_tax(1000, 0), 1000)\nend\ncheck \"result is an Integer\" do\n  eq(price_with_tax(1000).class, Integer)\nend\ncheck \"zero price and negative price\" do\n  eq(price_with_tax(0), 0)\n  raises(ArgumentError) { price_with_tax(-1) }\nend\n",
+  "hints": [
+   "A constant is a name starting with a capital letter; a default argument can refer to it.",
+   "Prices are Integer cents. Multiply by `1 + rate` and round back to an Integer.",
+   "`def price_with_tax(cents, rate = DEFAULT_TAX_RATE)`: `raise ArgumentError` if `cents` is negative, else `(cents * (1 + rate)).round`."
+  ],
+  "solution": "DEFAULT_TAX_RATE = 0.2\n\ndef price_with_tax(cents, rate = DEFAULT_TAX_RATE)\n  raise ArgumentError, \"cents must not be negative\" if cents.negative?\n\n  (cents * (1 + rate)).round\nend\n",
+  "explain": "The constant gives the 20% rate one named home, and using it as a default argument means callers can override it without the method hard-coding a magic number. Rounding returns Integer cents, avoiding Float prices leaking out. Validating before computing makes a bad input fail loudly at the boundary."
+ },
+ {
+  "id": "symbolize-keys",
+  "title": "Symbolize keys",
+  "level": 1,
+  "topic": "arrays-hashes",
+  "instructions": "Define `symbolize_keys(hash)` returning a new Hash whose String keys are Symbols.\n\n- Nested Hash values are converted too, at any depth.\n- Keys that are not Strings (such as Integers) are left unchanged.\n- The argument must not be mutated.\n- `symbolize_keys({})` returns `{}`.",
+  "starter": "def symbolize_keys(hash)\n  raise NotImplementedError, \"write symbolize_keys\"\nend\n",
+  "tests": "check \"flat hash\" do\n  eq(symbolize_keys({ \"a\" => 1, \"b\" => 2 }), { a: 1, b: 2 })\nend\ncheck \"nested hashes\" do\n  eq(symbolize_keys({ \"a\" => { \"b\" => { \"c\" => 1 } } }), { a: { b: { c: 1 } } })\nend\ncheck \"non-string keys untouched\" do\n  eq(symbolize_keys({ 1 => 2, \"a\" => 3 }), { 1 => 2, a: 3 })\nend\ncheck \"empty hash\" do\n  eq(symbolize_keys({}), {})\nend\ncheck \"input is not mutated\" do\n  input = { \"a\" => { \"b\" => 1 } }\n  symbolize_keys(input)\n  eq(input, { \"a\" => { \"b\" => 1 } })\nend\n",
+  "hints": [
+   "`Hash#to_h` with a block lets you rebuild a hash by returning `[new_key, new_value]` pairs.",
+   "Only String keys change; other keys (Integers, Symbols) stay as they are.",
+   "Recurse: if the value is a Hash, call `symbolize_keys` on it, otherwise keep the value."
+  ],
+  "solution": "def symbolize_keys(hash)\n  hash.to_h do |key, value|\n    [key.is_a?(String) ? key.to_sym : key, value.is_a?(Hash) ? symbolize_keys(value) : value]\n  end\nend\n",
+  "explain": "`to_h` with a block builds a brand-new hash, so the input is never mutated. The recursion handles any depth, and the String check leaves Integer or Symbol keys alone. Values that are not Hashes are copied through untouched."
+ },
+ {
+  "id": "stats-keywords",
+  "title": "Splat and keyword arguments",
+  "level": 1,
+  "topic": "methods",
+  "instructions": "Define `stats(*numbers, precision: 2)` returning a Hash `{ min:, max:, mean: }`.\n\n- `mean` is a Float rounded to `precision` decimal places.\n- `stats(1, 2, 3, 4)` returns `{ min: 1, max: 4, mean: 2.5 }`.\n- `stats(1, 2, 2, precision: 1)` has mean `1.7`.\n- Calling `stats` with no numbers raises `ArgumentError`.",
+  "starter": "def stats(*numbers, precision: 2)\n  raise NotImplementedError, \"write stats\"\nend\n",
+  "tests": "check \"basic stats\" do\n  eq(stats(1, 2, 3, 4), { min: 1, max: 4, mean: 2.5 })\nend\ncheck \"precision keyword\" do\n  eq(stats(1, 2, 2, precision: 1)[:mean], 1.7)\nend\ncheck \"default precision is 2\" do\n  eq(stats(1, 1, 2)[:mean], 1.33)\nend\ncheck \"single number\" do\n  eq(stats(7), { min: 7, max: 7, mean: 7.0 })\nend\ncheck \"negative numbers\" do\n  eq(stats(-5, 5, 0), { min: -5, max: 5, mean: 0.0 })\nend\ncheck \"no numbers raises ArgumentError\" do\n  raises(ArgumentError) { stats }\nend\n",
+  "hints": [
+   "`*numbers` collects any number of positional arguments into an Array; `precision: 2` is a keyword argument with a default.",
+   "Empty input has no min or max: raise `ArgumentError` before computing.",
+   "`numbers.sum.fdiv(numbers.size).round(precision)` is the mean; `numbers.minmax` gives both ends."
+  ],
+  "solution": "def stats(*numbers, precision: 2)\n  raise ArgumentError, \"need at least one number\" if numbers.empty?\n\n  min, max = numbers.minmax\n  { min: min, max: max, mean: numbers.sum.fdiv(numbers.size).round(precision) }\nend\n",
+  "explain": "A splat parameter plus a keyword argument gives a flexible call signature with no options hash to parse. `fdiv` avoids integer division, and `round(precision)` applies the caller's choice. Raising on empty input is clearer than returning `nil` values that fail later."
+ },
+ {
+  "id": "my-inject",
+  "title": "Write inject with yield",
+  "level": 2,
+  "topic": "blocks-iterators",
+  "instructions": "Define `my_inject(array, initial = nil) { |acc, item| ... }` that behaves like `Array#inject` using `yield`.\n\n- Without `initial`, the first element is the starting accumulator and the block is not called for it.\n- With `initial`, every element is passed to the block.\n- Return the final accumulator. An empty array returns `initial` (which is `nil` if omitted).\n- Do not call `inject`/`reduce`/`sum`, and do not mutate `array`.",
+  "starter": "def my_inject(array, initial = nil)\n  raise NotImplementedError, \"write my_inject\"\nend\n",
+  "tests": "check \"sums without an initial value\" do\n  eq(my_inject([1, 2, 3]) { |a, b| a + b }, 6)\nend\ncheck \"uses the initial value\" do\n  eq(my_inject([1, 2, 3], 10) { |a, b| a + b }, 16)\nend\ncheck \"works with strings\" do\n  eq(my_inject(%w[a b c], \"\") { |acc, s| acc + s.upcase }, \"ABC\")\nend\ncheck \"empty array\" do\n  eq(my_inject([]) { |a, b| a + b }, nil)\n  eq(my_inject([], 5) { |a, b| a + b }, 5)\nend\ncheck \"single element does not call the block\" do\n  calls = 0\n  r = my_inject([42]) { |a, b| calls += 1; a + b }\n  eq(r, 42)\n  eq(calls, 0)\nend\ncheck \"does not delegate to inject or mutate input\" do\n  arr = [1, 2, 3]\n  def arr.inject(*) = raise(\"used inject\")\n  def arr.reduce(*) = raise(\"used reduce\")\n  eq(my_inject(arr) { |a, b| a * b }, 6)\n  eq(arr, [1, 2, 3])\nend\n",
+  "hints": [
+   "A method takes a block implicitly: call it with `yield(acc, item)`.",
+   "Without an initial value the first element becomes the accumulator and iteration starts at the second.",
+   "Copy the array (`dup`), `shift` the first element when `initial` is `nil`, then `each { |x| acc = yield(acc, x) }` and return `acc`."
+  ],
+  "solution": "def my_inject(array, initial = nil)\n  items = array.dup\n  acc = initial.nil? ? items.shift : initial\n  items.each { |item| acc = yield(acc, item) }\n  acc\nend\n",
+  "explain": "The method hands each pair to the caller's block with `yield` and keeps the result as the next accumulator, which is exactly what `inject` does. Seeding from the first element when no initial is given reproduces the standard behaviour, including returning `nil` for an empty array. Working on a `dup` avoids mutating the caller's array."
+ },
+ {
+  "id": "money-value-object",
+  "title": "Money value object",
+  "level": 2,
+  "topic": "classes-modules",
+  "instructions": "Define class `Money` holding an Integer number of cents.\n\n- `Money.new(cents)`, reader `#cents`, and class method `Money.from_dollars(12.5)` (rounds to the nearest cent: `1250`).\n- `#+(other)` returns a new `Money`; adding a non-Money raises `TypeError`.\n- `#to_s` formats as `\"$12.50\"` (two decimals, e.g. `\"$0.05\"`).\n- Two Moneys with equal cents are `==`, `eql?`, have the same `hash`, and so work as Hash keys and with `uniq`.",
+  "starter": "class Money\n  def initialize(cents)\n    raise NotImplementedError, \"write initialize\"\n  end\n\n  def self.from_dollars(dollars)\n    raise NotImplementedError, \"write from_dollars\"\n  end\nend\n",
+  "tests": "check \"addition\" do\n  eq((Money.new(150) + Money.new(275)).cents, 425)\nend\ncheck \"to_s pads cents\" do\n  eq(Money.new(1250).to_s, \"$12.50\")\n  eq(Money.new(5).to_s, \"$0.05\")\n  eq(Money.new(0).to_s, \"$0.00\")\nend\ncheck \"from_dollars rounds\" do\n  eq(Money.from_dollars(12.5).cents, 1250)\n  eq(Money.from_dollars(19.99).cents, 1999)\nend\ncheck \"equality\" do\n  eq(Money.new(100), Money.new(100))\n  truthy(Money.new(100) != Money.new(101))\nend\ncheck \"uniq and hash keys use value equality\" do\n  eq([Money.new(1), Money.new(1), Money.new(2)].uniq.size, 2)\n  h = { Money.new(1) => :a }\n  eq(h[Money.new(1)], :a)\nend\ncheck \"adding a non-Money raises TypeError\" do\n  raises(TypeError) { Money.new(1) + 5 }\nend\n",
+  "hints": [
+   "Store integer cents in an instance variable and expose it with `attr_reader`; `self.from_dollars` is a class method.",
+   "Hash keys and `uniq` use `hash` and `eql?`, not just `==`: define both from `cents`.",
+   "`format(\"$%d.%02d\", cents / 100, cents % 100)`; `alias eql? ==`; `def hash = cents.hash`; raise `TypeError` in `+` unless `other.is_a?(Money)`."
+  ],
+  "solution": "class Money\n  attr_reader :cents\n\n  def self.from_dollars(dollars)\n    new((dollars * 100).round)\n  end\n\n  def initialize(cents)\n    @cents = cents\n  end\n\n  def +(other)\n    raise TypeError, \"can't add #{other.class} to Money\" unless other.is_a?(Money)\n\n    Money.new(cents + other.cents)\n  end\n\n  def ==(other)\n    other.is_a?(Money) && cents == other.cents\n  end\n  alias eql? ==\n\n  def hash\n    cents.hash\n  end\n\n  def to_s\n    format(\"$%d.%02d\", cents / 100, cents % 100)\n  end\nend\n",
+  "explain": "Money is a value object: two instances with the same cents are interchangeable, so equality, `eql?` and `hash` all derive from `cents`, which makes `uniq` and Hash lookups work. Integer cents avoid float drift, and `from_dollars` rounds once at the boundary. Adding returns a new object, so instances are never mutated."
+ },
+ {
+  "id": "version-comparable",
+  "title": "Comparable versions",
+  "level": 2,
+  "topic": "mixins",
+  "instructions": "Define class `Version` that includes `Comparable`.\n\n- `Version.new(\"1.10.2\")` parses dot-separated Integer segments; `#to_s` returns the original string.\n- `<=>` compares segment by segment as numbers, so `1.10` is greater than `1.9`; missing segments count as `0`, so `\"1.0\"` equals `\"1.0.0\"`.\n- `<=>` with a non-Version returns `nil` (so `Version.new(\"1\") < 3` raises `ArgumentError`).\n- Sorting, `max` and `between?` must work.",
+  "starter": "class Version\n  def initialize(string)\n    raise NotImplementedError, \"write initialize\"\n  end\nend\n",
+  "tests": "check \"numeric not textual comparison\" do\n  truthy(Version.new(\"1.10.0\") > Version.new(\"1.9.9\"))\nend\ncheck \"sort\" do\n  versions = %w[1.10 1.2 1.9.1].map { |s| Version.new(s) }\n  eq(versions.sort.map(&:to_s), [\"1.2\", \"1.9.1\", \"1.10\"])\nend\ncheck \"missing segments are zero\" do\n  eq(Version.new(\"1.0\"), Version.new(\"1.0.0\"))\n  truthy(Version.new(\"1.0\") < Version.new(\"1.0.1\"))\nend\ncheck \"max and between?\" do\n  vs = %w[2.0 1.5 1.12].map { |s| Version.new(s) }\n  eq(vs.max.to_s, \"2.0\")\n  truthy(Version.new(\"1.5\").between?(Version.new(\"1.0\"), Version.new(\"2.0\")))\nend\ncheck \"to_s keeps the original\" do\n  eq(Version.new(\"3.2.1\").to_s, \"3.2.1\")\nend\ncheck \"comparing with a non-Version\" do\n  eq(Version.new(\"2\") <=> \"2\", nil)\n  raises(ArgumentError) { Version.new(\"1\") < 3 }\nend\n",
+  "hints": [
+   "Comparable gives you `<`, `>`, `between?`, `clamp`, `==` and `sort` once `<=>` exists.",
+   "Compare segments as Integers, not Strings (`\"10\"` < `\"9\"` as text). Treat missing segments as `0`.",
+   "Pad both integer arrays to the same length, then return `a <=> b`; return `nil` when `other` is not a Version."
+  ],
+  "solution": "class Version\n  include Comparable\n\n  attr_reader :segments\n\n  def initialize(string)\n    @string = string\n    @segments = string.split(\".\").map(&:to_i)\n  end\n\n  def <=>(other)\n    return nil unless other.is_a?(Version)\n\n    size = [segments.size, other.segments.size].max\n    pad(segments, size) <=> pad(other.segments, size)\n  end\n\n  def to_s\n    @string\n  end\n\n  private\n\n  def pad(list, size)\n    list + [0] * (size - list.size)\n  end\nend\n",
+  "explain": "Including Comparable and defining only `<=>` yields the whole comparison API. Converting segments to Integers fixes the classic `1.10 < 1.9` string bug, and padding makes `1.0` equal `1.0.0`. Returning `nil` for foreign objects lets Comparable raise its standard `ArgumentError`."
+ },
+ {
+  "id": "with-retries",
+  "title": "Retry on transient errors",
+  "level": 2,
+  "topic": "exceptions",
+  "instructions": "`TransientError < StandardError` is already defined. Define `with_retries(attempts) { |attempt| ... }`.\n\n- Yield the attempt number (starting at 1); return the block's value as soon as it succeeds.\n- If the block raises `TransientError`, call it again, up to `attempts` calls in total; after the last failure re-raise that last error.\n- Any other exception propagates immediately and is never retried.\n- `attempts < 1` raises `ArgumentError`. Do not sleep.",
+  "starter": "class TransientError < StandardError; end\n\ndef with_retries(attempts)\n  raise NotImplementedError, \"write with_retries\"\nend\n",
+  "tests": "check \"returns the block value\" do\n  eq(with_retries(3) { :ok }, :ok)\nend\ncheck \"retries until success\" do\n  calls = 0\n  r = with_retries(3) do |n|\n    calls += 1\n    raise TransientError, \"boom\" if n < 3\n    n\n  end\n  eq(r, 3)\n  eq(calls, 3)\nend\ncheck \"gives up after the last attempt\" do\n  calls = 0\n  raises(TransientError) { with_retries(2) { calls += 1; raise TransientError } }\n  eq(calls, 2)\nend\ncheck \"last error is the one re-raised\" do\n  msg = begin\n    with_retries(2) { |n| raise TransientError, \"try #{n}\" }\n  rescue TransientError => e\n    e.message\n  end\n  eq(msg, \"try 2\")\nend\ncheck \"other errors are not retried\" do\n  calls = 0\n  raises(ArgumentError) { with_retries(5) { calls += 1; raise ArgumentError } }\n  eq(calls, 1)\nend\ncheck \"attempts below 1 is invalid\" do\n  raises(ArgumentError) { with_retries(0) { :never } }\nend\n",
+  "hints": [
+   "`begin ... rescue SomeError ... retry ... end` re-runs the `begin` body; count attempts in a local variable.",
+   "Only rescue `TransientError`: any other exception must propagate immediately without a retry. When attempts run out, re-raise.",
+   "`attempt += 1; yield attempt` inside `begin`; `rescue TransientError` then `retry if attempt < attempts` and finally a bare `raise`."
+  ],
+  "solution": "class TransientError < StandardError; end\n\ndef with_retries(attempts)\n  raise ArgumentError, \"attempts must be at least 1\" if attempts < 1\n\n  attempt = 0\n  begin\n    attempt += 1\n    yield attempt\n  rescue TransientError\n    retry if attempt < attempts\n    raise\n  end\nend\n",
+  "explain": "Rescuing only `TransientError` keeps real bugs from being retried and hidden. `retry` restarts the begin block, and a bare `raise` after the last attempt re-raises the original exception with its message and backtrace intact. Validating `attempts` up front avoids a silent no-op."
+ },
+ {
+  "id": "each-window",
+  "title": "Sliding windows with an Enumerator",
+  "level": 2,
+  "topic": "enumerators",
+  "instructions": "Define `each_window(array, size)` yielding every run of `size` consecutive elements as an Array.\n\n- `each_window([1, 2, 3, 4], 2)` yields `[1, 2]`, `[2, 3]`, `[3, 4]`.\n- Without a block it returns an `Enumerator` (so `.map(&:sum)` and `.to_a` work).\n- If `size` is larger than the array, nothing is yielded.\n- `size` that is not positive raises `ArgumentError`. Do not use `each_cons`.",
+  "starter": "def each_window(array, size)\n  raise NotImplementedError, \"write each_window\"\nend\n",
+  "tests": "check \"yields windows to a block\" do\n  seen = []\n  each_window([1, 2, 3, 4], 2) { |w| seen << w }\n  eq(seen, [[1, 2], [2, 3], [3, 4]])\nend\ncheck \"returns an Enumerator without a block\" do\n  truthy(each_window([1, 2, 3], 2).is_a?(Enumerator))\n  eq(each_window([1, 2, 3, 4], 3).to_a, [[1, 2, 3], [2, 3, 4]])\nend\ncheck \"chains with other enumerable methods\" do\n  eq(each_window([1, 2, 3, 4], 2).map(&:sum), [3, 5, 7])\nend\ncheck \"window larger than the array\" do\n  eq(each_window([1, 2], 5).to_a, [])\nend\ncheck \"window equal to the array\" do\n  eq(each_window([1, 2, 3], 3).to_a, [[1, 2, 3]])\nend\ncheck \"windows are copies\" do\n  a = [1, 2, 3]\n  each_window(a, 2).to_a[0] << 99\n  eq(a, [1, 2, 3])\nend\ncheck \"non-positive size raises ArgumentError\" do\n  raises(ArgumentError) { each_window([1], 0) }\nend\n",
+  "hints": [
+   "With a block, `yield` each window; without one, return an Enumerator for the same call.",
+   "`return to_enum(:each_window, array, size) unless block_given?` is the standard idiom.",
+   "Windows start at indexes `0..(array.length - size)`; `array[i, size]` is the slice (a copy). A negative upper bound makes the range empty."
+  ],
+  "solution": "def each_window(array, size)\n  raise ArgumentError, \"size must be positive\" unless size.positive?\n  return to_enum(:each_window, array, size) unless block_given?\n\n  (0..array.length - size).each { |i| yield array[i, size] }\n  nil\nend\n",
+  "explain": "`to_enum` makes the method work both with a block and as a chainable Enumerator, so `.map`, `.to_a` and `.with_index` come for free. Slicing with `array[i, size]` copies, so callers cannot corrupt the source. Validating `size` before returning the enumerator fails at the call site rather than lazily."
+ },
+ {
+  "id": "top-customers",
+  "title": "Enumerable pipeline",
+  "level": 2,
+  "topic": "enumerators",
+  "instructions": "Define `top_customers(orders, n)`. `orders` is an Array of Hashes like `{ customer: \"ann\", total: 100 }`.\n\n- Sum the totals per customer and return the top `n` as an Array of `[customer, sum]` pairs.\n- Order by sum descending; break ties by customer name ascending.\n- If `n` exceeds the number of customers return them all; `n == 0` or no orders returns `[]`.",
+  "starter": "def top_customers(orders, n)\n  raise NotImplementedError, \"write top_customers\"\nend\n",
+  "tests": "ORDERS = [\n  { customer: \"ann\", total: 100 },\n  { customer: \"bob\", total: 300 },\n  { customer: \"ann\", total: 150 },\n  { customer: \"cy\", total: 50 },\n  { customer: \"dee\", total: 250 }\n].freeze\ncheck \"top two\" do\n  eq(top_customers(ORDERS, 2), [[\"bob\", 300], [\"ann\", 250]])\nend\ncheck \"ties break by name\" do\n  eq(top_customers(ORDERS, 3), [[\"bob\", 300], [\"ann\", 250], [\"dee\", 250]])\nend\ncheck \"n larger than customer count\" do\n  eq(top_customers(ORDERS, 99).size, 4)\nend\ncheck \"n of zero\" do\n  eq(top_customers(ORDERS, 0), [])\nend\ncheck \"no orders\" do\n  eq(top_customers([], 3), [])\nend\ncheck \"does not mutate the input\" do\n  copy = ORDERS.map(&:dup)\n  top_customers(ORDERS, 2)\n  eq(ORDERS, copy)\nend\n",
+  "hints": [
+   "Think in stages: group the orders by customer, sum each group, sort, then take the first `n`.",
+   "`sort_by` accepts an Array key; negate the total to sort descending while names sort ascending.",
+   "`orders.group_by { |o| o[:customer] }.map { |c, os| [c, os.sum { |o| o[:total] }] }.sort_by { |c, t| [-t, c] }.first(n)`"
+  ],
+  "solution": "def top_customers(orders, n)\n  orders\n    .group_by { |order| order[:customer] }\n    .map { |customer, rows| [customer, rows.sum { |row| row[:total] }] }\n    .sort_by { |customer, total| [-total, customer] }\n    .first(n)\nend\n",
+  "explain": "Each Enumerable step does one job: `group_by` partitions, `map` with `sum` aggregates, `sort_by` orders, and `first(n)` limits. An Array sort key expresses 'total descending, then name ascending' in one expression with deterministic ties. `first(n)` is naturally safe for `n` of zero or greater than the size."
+ },
+ {
+  "id": "attr-with-history",
+  "title": "A class macro with define_method",
+  "level": 3,
+  "topic": "metaprogramming",
+  "instructions": "Define module `AttrHistory` with the method `attr_with_history(*names)`, meant to be used as `extend AttrHistory` in a class.\n\n- For each name it defines `name`, `name=` and `name_history`.\n- `name_history` returns every value assigned so far, oldest first; before any assignment it is `[]`.\n- History is per object; mutating the Array returned by `name_history` must not change the recorded history.\n- Several names in one call must work independently.",
+  "starter": "module AttrHistory\n  def attr_with_history(*names)\n    raise NotImplementedError, \"write attr_with_history\"\n  end\nend\n",
+  "tests": "def history_class\n  Class.new do\n    extend AttrHistory\n    attr_with_history :name, :age\n  end\nend\ncheck \"reader and writer\" do\n  p1 = history_class.new\n  p1.name = \"a\"\n  eq(p1.name, \"a\")\n  truthy(p1.respond_to?(:age=))\nend\ncheck \"history starts empty\" do\n  eq(history_class.new.name_history, [])\nend\ncheck \"history records every assignment in order\" do\n  p1 = history_class.new\n  p1.name = \"a\"\n  p1.name = \"b\"\n  eq(p1.name_history, [\"a\", \"b\"])\nend\ncheck \"attributes are independent\" do\n  p1 = history_class.new\n  p1.name = \"x\"\n  p1.age = 3\n  eq(p1.age_history, [3])\n  eq(p1.name_history, [\"x\"])\nend\ncheck \"instances do not share history\" do\n  klass = history_class\n  a = klass.new\n  b = klass.new\n  a.name = \"one\"\n  eq(b.name_history, [])\nend\ncheck \"returned history is a copy\" do\n  p1 = history_class.new\n  p1.name = \"a\"\n  p1.name_history << \"hacked\"\n  eq(p1.name_history, [\"a\"])\nend\n",
+  "hints": [
+   "A class macro is a method on the class; `extend` the module so its methods become class methods.",
+   "Inside the macro, `define_method(name) { ... }` creates instance methods; use `instance_variable_get/set` with computed names.",
+   "Per attribute define the reader, a writer that appends to `@<name>_history` before setting `@<name>`, and `<name>_history` returning a `dup` (or `[]`)."
+  ],
+  "solution": "module AttrHistory\n  def attr_with_history(*names)\n    names.each do |name|\n      ivar = \"@#{name}\"\n      history = \"@#{name}_history\"\n\n      define_method(name) { instance_variable_get(ivar) }\n\n      define_method(\"#{name}=\") do |value|\n        list = instance_variable_get(history) || instance_variable_set(history, [])\n        list << value\n        instance_variable_set(ivar, value)\n      end\n\n      define_method(\"#{name}_history\") do\n        (instance_variable_get(history) || []).dup\n      end\n    end\n  end\nend\n",
+  "explain": "`extend AttrHistory` puts `attr_with_history` on the class, and `define_method` closes over each `name`, so one loop defines the reader, writer and history for every attribute. Instance state lives in per-object instance variables, so objects do not share history. Returning a `dup` protects the recorded history from outside mutation."
+ },
+ {
+  "id": "lazy-primes",
+  "title": "Infinite primes with a lazy enumerator",
+  "level": 3,
+  "topic": "enumerators",
+  "instructions": "Define `primes` (no arguments) returning an `Enumerator::Lazy` of all prime numbers: 2, 3, 5, 7, ...\n\n- It must be infinite and lazy; never build an array of all primes.\n- `primes.first(5)` is `[2, 3, 5, 7, 11]`.\n- Callers will chain lazily, e.g. `primes.map { |p| p * p }.first(3)` and `primes.take_while { |p| p < 30 }.to_a`.\n- Do not `require \"prime\"`; write the primality test yourself.",
+  "starter": "def primes\n  raise NotImplementedError, \"write primes\"\nend\n",
+  "tests": "check \"first primes\" do\n  eq(primes.first(10), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])\nend\ncheck \"first one is 2\" do\n  eq(primes.first(1), [2])\nend\ncheck \"returns a lazy enumerator\" do\n  truthy(primes.is_a?(Enumerator::Lazy))\nend\ncheck \"take_while stops the infinite stream\" do\n  eq(primes.take_while { |p| p < 30 }.to_a, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])\nend\ncheck \"chains lazily with map\" do\n  eq(primes.map { |p| p * p }.first(3), [4, 9, 25])\nend\ncheck \"chains with select\" do\n  eq(primes.select(&:odd?).first(3), [3, 5, 7])\nend\ncheck \"composites and 1 are excluded\" do\n  list = primes.first(25)\n  truthy(!list.include?(1) && !list.include?(9) && !list.include?(91))\n  eq(list.last, 97)\nend\n",
+  "hints": [
+   "An endless range `(2..)` never finishes eagerly; `.lazy` defers the work until you ask for elements.",
+   "Test a candidate by trial division up to `Integer.sqrt(n)`: `(2..Integer.sqrt(n)).none? { |d| (n % d).zero? }`.",
+   "`def primes = (2..).lazy.select { |n| (2..Integer.sqrt(n)).none? { |d| (n % d).zero? } }`"
+  ],
+  "solution": "def primes\n  (2..).lazy.select do |n|\n    (2..Integer.sqrt(n)).none? { |d| (n % d).zero? }\n  end\nend\n",
+  "explain": "An endless range made lazy produces values only on demand, so `select` can filter an infinite stream and `first(n)` stops as soon as it has enough. Returning the lazy enumerator itself, not an array, lets callers chain `map`, `take_while` and `select` without computing extra primes. Trial division up to the square root is enough for small inputs."
+ },
+ {
+  "id": "fiber-round-robin",
+  "title": "Cooperative scheduling with Fibers",
+  "level": 3,
+  "topic": "fibers",
+  "instructions": "Define two methods built on `Fiber`.\n\n- `array_fiber(array)` returns a `Fiber`; each `resume` returns the next element, and the `resume` after the last element returns `nil` and leaves the fiber dead (`alive?` is `false`).\n- `round_robin(*lists)` takes any number of Arrays and returns one Array taking one element from each list in turn, skipping lists that ran out: `round_robin([1, 2, 3], [:a, :b])` is `[1, :a, 2, :b, 3]`.\n- Elements may be `nil`; no lists returns `[]`. Use `array_fiber` inside `round_robin`.",
+  "starter": "def array_fiber(array)\n  raise NotImplementedError, \"write array_fiber\"\nend\n\ndef round_robin(*lists)\n  raise NotImplementedError, \"write round_robin\"\nend\n",
+  "tests": "check \"array_fiber yields each element then finishes\" do\n  f = array_fiber([1, 2])\n  truthy(f.is_a?(Fiber))\n  eq(f.resume, 1)\n  eq(f.resume, 2)\n  eq(f.resume, nil)\n  eq(f.alive?, false)\nend\ncheck \"array_fiber on an empty array\" do\n  f = array_fiber([])\n  eq(f.resume, nil)\n  eq(f.alive?, false)\nend\ncheck \"array_fiber is lazy: nothing runs until resumed\" do\n  f = array_fiber([:x])\n  eq(f.alive?, true)\nend\ncheck \"round robin interleaves\" do\n  eq(round_robin([1, 2, 3], [:a, :b]), [1, :a, 2, :b, 3])\nend\ncheck \"round robin with no lists or empty lists\" do\n  eq(round_robin, [])\n  eq(round_robin([], [1], []), [1])\nend\ncheck \"round robin keeps nil elements\" do\n  eq(round_robin([nil, 1], [2]), [nil, 2, 1])\nend\ncheck \"three lists of uneven length\" do\n  eq(round_robin([1], [2, 3, 4], [5, 6]), [1, 2, 5, 3, 6, 4])\nend\n",
+  "hints": [
+   "`Fiber.yield value` pauses a fiber and hands `value` to whoever called `resume`; the fiber block's last value is what the final `resume` returns.",
+   "After the final resume the fiber is dead: `alive?` is false and that last returned value (`nil` here) is not an element.",
+   "In `round_robin`, loop `until fibers.empty?`: `resume` each, push the value only if the fiber is still `alive?` afterwards, then `select!(&:alive?)`."
+  ],
+  "solution": "def array_fiber(array)\n  Fiber.new do\n    array.each { |element| Fiber.yield element }\n    nil\n  end\nend\n\ndef round_robin(*lists)\n  fibers = lists.map { |list| array_fiber(list) }\n  result = []\n  until fibers.empty?\n    fibers.each do |fiber|\n      value = fiber.resume\n      result << value if fiber.alive?\n    end\n    fibers.select!(&:alive?)\n  end\n  result\nend\n",
+  "explain": "Each Fiber is a pausable producer: `Fiber.yield` suspends it with one element and `resume` continues it later, so state lives in the fiber, not in index variables. Checking `alive?` after `resume` distinguishes a yielded element from the terminating value, which also keeps real `nil` elements. Each pass visits every live fiber once, giving round-robin order."
+ },
+ {
+  "id": "memoize-macro",
+  "title": "A memoize class macro",
+  "level": 3,
+  "topic": "metaprogramming",
+  "instructions": "Write module `Memoize`. A class that does `extend Memoize` gets a class method `memoize(name)`.\n\n- After `memoize :square`, calling `square(n)` runs the original method only once per distinct argument list, per object.\n- Results are cached per instance: two objects never share a cache.\n- A cached `nil` or `false` result is still a cache hit.\n- The method keeps its name and its behaviour (arguments are positional only; you do not need keyword arguments or blocks).",
+  "starter": "module Memoize\n  def memoize(name)\n    raise NotImplementedError, \"write me\"\n  end\nend\n",
+  "tests": "def build_slow\n  Class.new do\n    extend Memoize\n    attr_reader :calls\n\n    def initialize\n      @calls = 0\n    end\n\n    def square(n)\n      @calls += 1\n      n * n\n    end\n\n    def add(a, b)\n      @calls += 1\n      a + b\n    end\n\n    def nothing(_x)\n      @calls += 1\n      nil\n    end\n\n    memoize :square\n    memoize :add\n    memoize :nothing\n  end\nend\n\ncheck \"returns the right value\" do\n  eq(build_slow.new.square(7), 49)\nend\ncheck \"runs the original once for the same arguments\" do\n  s = build_slow.new\n  3.times { s.square(4) }\n  eq(s.calls, 1)\nend\ncheck \"different arguments are computed separately\" do\n  s = build_slow.new\n  s.square(2)\n  s.square(3)\n  s.square(2)\n  eq(s.calls, 2)\nend\ncheck \"works with several arguments\" do\n  s = build_slow.new\n  eq(s.add(1, 2), 3)\n  eq(s.add(1, 2), 3)\n  eq(s.add(2, 1), 3)\n  eq(s.calls, 2)\nend\ncheck \"caches are per instance\" do\n  k = build_slow\n  a = k.new\n  b = k.new\n  a.square(5)\n  b.square(5)\n  eq([a.calls, b.calls], [1, 1])\nend\ncheck \"a cached nil is still a hit\" do\n  s = build_slow.new\n  s.nothing(1)\n  s.nothing(1)\n  eq(s.calls, 1)\nend\ncheck \"methods that are not memoized still run every time\" do\n  k = build_slow\n  k.class_eval { def plain; @calls += 1; end }\n  s = k.new\n  s.plain\n  s.plain\n  eq(s.calls, 2)\nend\n",
+  "hints": [
+   "Grab the original with `instance_method(name)` before you redefine anything.",
+   "Use `define_method(name) { |*args| ... }` to install the wrapper; `original.bind(self).call(*args)` calls the saved method on the current object.",
+   "Keep a Hash per instance in an instance variable, keyed by the `args` array, and test with `key?` rather than truthiness so `nil` results are cached."
+  ],
+  "solution": "module Memoize\n  def memoize(name)\n    original = instance_method(name)\n    cache_name = :\"@__memo_#{name}\"\n\n    define_method(name) do |*args|\n      cache = instance_variable_get(cache_name) || instance_variable_set(cache_name, {})\n      return cache[args] if cache.key?(args)\n\n      cache[args] = original.bind(self).call(*args)\n    end\n  end\nend\n",
+  "explain": "instance_method captures the original implementation as an UnboundMethod, so redefining the name does not lose it. define_method creates a closure over `original` and `cache_name`, and the per-instance Hash keyed by the argument array gives per-object, per-arguments caching; key? makes nil and false cacheable."
+ },
+ {
+  "id": "config-dsl",
+  "title": "A tiny configuration DSL",
+  "level": 3,
+  "topic": "metaprogramming",
+  "instructions": "Define class `ConfigDSL` with the class method `ConfigDSL.build(&block)` returning a Hash.\n\n- Inside the block, `set(key, value)` stores a key, and `group(name) { ... }` stores a nested Hash built from its own block (groups nest to any depth).\n- `ConfigDSL.build { set :port, 80; group(:db) { set :host, \"x\" } }` returns `{ port: 80, db: { host: \"x\" } }`.\n- Setting the same key twice keeps the last value; an empty block returns `{}`.\n- `ConfigDSL.build` without a block raises `ArgumentError`.",
+  "starter": "class ConfigDSL\n  def self.build(&block)\n    raise NotImplementedError, \"write build\"\n  end\nend\n",
+  "tests": "check \"set stores keys\" do\n  h = ConfigDSL.build { set :name, \"app\"; set :port, 80 }\n  eq(h, { name: \"app\", port: 80 })\nend\ncheck \"group nests a hash\" do\n  h = ConfigDSL.build do\n    set :port, 80\n    group(:db) { set :host, \"x\" }\n  end\n  eq(h, { port: 80, db: { host: \"x\" } })\nend\ncheck \"groups nest to any depth\" do\n  h = ConfigDSL.build { group(:a) { group(:b) { set :c, 1 } } }\n  eq(h, { a: { b: { c: 1 } } })\nend\ncheck \"empty block\" do\n  eq(ConfigDSL.build { }, {})\nend\ncheck \"last set wins and builds are independent\" do\n  h = ConfigDSL.build { set :x, 1; set :x, 2 }\n  eq(h, { x: 2 })\n  eq(ConfigDSL.build { set :y, 1 }, { y: 1 })\nend\ncheck \"outer local variables are visible in the block\" do\n  value = 5\n  eq(ConfigDSL.build { set :x, value }, { x: 5 })\nend\ncheck \"missing block raises ArgumentError\" do\n  raises(ArgumentError) { ConfigDSL.build }\nend\n",
+  "hints": [
+   "A DSL block is evaluated against a builder object so bare method calls like `set :a, 1` reach it: that is `instance_eval`.",
+   "`group` can reuse `build`: its block is just another DSL evaluated by a fresh builder, and the result becomes the value stored under the group name.",
+   "`build` raises `ArgumentError` without a block, creates `new`, `instance_eval(&block)`, and returns the builder's hash; `set` does `@data[key] = value`."
+  ],
+  "solution": "class ConfigDSL\n  def self.build(&block)\n    raise ArgumentError, \"a block is required\" unless block\n\n    builder = new\n    builder.instance_eval(&block)\n    builder.to_h\n  end\n\n  def initialize\n    @data = {}\n  end\n\n  def set(key, value)\n    @data[key] = value\n  end\n\n  def group(name, &block)\n    @data[name] = self.class.build(&block)\n  end\n\n  def to_h\n    @data\n  end\nend\n",
+  "explain": "`instance_eval` runs the caller's block with `self` set to the builder, which is what turns plain method calls into a declarative language, while local variables from the outside still work because the block is a closure. Each group gets its own builder, giving arbitrary nesting without extra machinery. A fresh builder per `build` means calls never share state."
+ },
+ {
+  "id": "logging-proxy",
+  "title": "A method_missing logging proxy",
+  "level": 3,
+  "topic": "metaprogramming",
+  "instructions": "Define class `LoggingProxy` that wraps any object and forwards calls to it.\n\n- `LoggingProxy.new(target)`; `#calls` returns an Array of `[method_name, args]` for each forwarded call, in order.\n- Forwarded calls return the target's result and pass along arguments and blocks, e.g. `proxy.map { |x| x * 2 }`.\n- `respond_to?` is true for methods the target has, false otherwise.\n- A method the target lacks raises `NoMethodError` and is not logged.",
+  "starter": "class LoggingProxy\n  def initialize(target)\n    raise NotImplementedError, \"write initialize\"\n  end\nend\n",
+  "tests": "check \"forwards calls and returns the result\" do\n  p1 = LoggingProxy.new([3, 1, 2])\n  eq(p1.sort, [1, 2, 3])\nend\ncheck \"logs calls with their arguments\" do\n  p1 = LoggingProxy.new([3, 1, 2])\n  p1.sort\n  p1.push(4, 5)\n  eq(p1.calls, [[:sort, []], [:push, [4, 5]]])\nend\ncheck \"passes blocks through\" do\n  p1 = LoggingProxy.new([1, 2, 3])\n  eq(p1.map { |x| x * 2 }, [2, 4, 6])\nend\ncheck \"mutations reach the real target\" do\n  target = []\n  LoggingProxy.new(target).push(1)\n  eq(target, [1])\nend\ncheck \"respond_to? mirrors the target\" do\n  p1 = LoggingProxy.new([])\n  truthy(p1.respond_to?(:push))\n  eq(p1.respond_to?(:definitely_not_a_method), false)\n  truthy(p1.method(:size).call == 0)\nend\ncheck \"unknown methods raise NoMethodError and are not logged\" do\n  p1 = LoggingProxy.new([])\n  raises(NoMethodError) { p1.nope }\n  eq(p1.calls, [])\nend\ncheck \"keyword arguments are forwarded\" do\n  p1 = LoggingProxy.new(\"a-b-c\")\n  eq(p1.split(\"-\", 2), [\"a\", \"b-c\"])\n  eq(LoggingProxy.new({ a: 1 }).to_h { |k, v| [k.to_s, v] }, { \"a\" => 1 })\nend\n",
+  "hints": [
+   "`method_missing(name, *args, **kwargs, &block)` runs for any method the proxy does not define; forward with `public_send`.",
+   "Call `super` for names the target does not understand so you still get a normal `NoMethodError`, and pair it with `respond_to_missing?`.",
+   "`return super unless @target.respond_to?(name)`; `@calls << [name, args]`; `@target.public_send(name, *args, **kwargs, &block)`; `respond_to_missing?(n, priv = false) = @target.respond_to?(n) || super`."
+  ],
+  "solution": "class LoggingProxy\n  attr_reader :calls\n\n  def initialize(target)\n    @target = target\n    @calls = []\n  end\n\n  def method_missing(name, *args, **kwargs, &block)\n    return super unless @target.respond_to?(name)\n\n    @calls << [name, args]\n    @target.public_send(name, *args, **kwargs, &block)\n  end\n\n  def respond_to_missing?(name, include_private = false)\n    @target.respond_to?(name) || super\n  end\nend\n",
+  "explain": "`method_missing` is the catch-all that lets the proxy forward every call without defining each method. Delegating unknown names to `super` preserves Ruby's normal NoMethodError, and `respond_to_missing?` keeps `respond_to?` and `method` honest. Forwarding args, keywords and the block unchanged makes the proxy transparent."
+ }
+]

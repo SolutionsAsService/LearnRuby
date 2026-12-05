@@ -1,0 +1,3 @@
+import { TrackIndex } from '../../components/TrackIndex';
+export const metadata = { title: 'The Ruby Handbook', description: 'Fourteen field-manual lessons on Ruby: values, blocks, objects, exceptions, fibers, threads, metaprogramming and the garbage collector. Every example run on real Ruby.' };
+export default function Page() { return <TrackIndex track="handbook" kicker="Field manual · Ruby" title="The Ruby Handbook" intro="Each lesson follows one procedure: concept, implementation, internal mechanics, common mistakes, production application. Every example was executed and its output recorded." />; }

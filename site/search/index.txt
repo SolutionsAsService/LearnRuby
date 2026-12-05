@@ -1,0 +1,26 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3478r--0we383.js"
+3:I[42364,["$2"],"SiteHeader"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/_next/static/chunks/07ey5kvujcmsm.js"
+7:I[22016,["$2","$6"],""]
+8:I[42364,["$2"],"SiteFooter"]
+c:I[43473,["$2","$6"],"SearchPage"]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+16:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/1gdr7gd9_bxws.css","style"]
+:HC["/",""]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","div",null,{"className":"wrap page-h","children":[["$","p",null,{"className":"tag","style":{"color":"var(--ruby-ink)"},"children":"Search"}],["$","h1",null,{"children":"Find anything"}],"$undefined"]}],["$","div",null,{"className":"wrap","style":{"marginTop":12},"children":["$","$Lc",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/07ey5kvujcmsm.js","async":true,"nonce":"$undefined"}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"search","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","search",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1gdr7gd9_bxws.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3478r--0we383.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","div",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"wrap","style":{"padding":"80px 24px"},"children":[["$","h1",null,{"style":{"fontSize":72,"textTransform":"uppercase"},"children":"404"}],["$","p",null,{"className":"mono","children":"That page is not in the workshop."}],["$","p",null,{"children":[["$","$L7",null,{"className":"btn","href":"/","children":"Back to the landing page"}]," ",["$","$L7",null,{"className":"btn ghost","href":"/search/","children":"Search"}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L8",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":"$L12"}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$L15"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$16",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1gdr7gd9_bxws.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mkflSPr6cKJLXhUsJ6nuu"}
+a:C
+12:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#111111"}]]
+f:null
+15:[["$","title","0",{"children":"Search · RubyForge"}],["$","meta","1",{"name":"description","content":"Search every lesson, reference entry, concept, exercise, project and diagram."}],["$","meta","2",{"property":"og:title","content":"RubyForge"}],["$","meta","3",{"property":"og:description","content":"Write beautiful code. Build something real."}],["$","meta","4",{"property":"og:image","content":"https://learnruby.shadw.app/og.png"}],["$","meta","5",{"property":"og:image:width","content":"1200"}],["$","meta","6",{"property":"og:image:height","content":"630"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"RubyForge"}],["$","meta","10",{"name":"twitter:description","content":"Write beautiful code. Build something real."}],["$","meta","11",{"name":"twitter:image","content":"https://learnruby.shadw.app/og.png"}]]
