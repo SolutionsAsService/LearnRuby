@@ -7,9 +7,10 @@ export default function Page() {
   const hours = modules.reduce((a, m) => a + m.hours, 0);
   const topics = modules.reduce((a, m) => a + m.topics.length, 0);
   const covered = modules.reduce((a, m) => a + m.topics.filter((t) => t.lesson).length, 0);
+  const distinct = new Set(modules.flatMap((m) => m.topics.map((t) => t.lesson).filter(Boolean))).size;
   return (
     <main>
-      <PageHead kicker="Curriculum" title="Eight modules, one route">{hours} hours for an experienced developer · {topics} topics · {covered} of them have a written lesson today; the rest are outlines marked as such.</PageHead>
+      <PageHead kicker="Curriculum" title="Eight modules, one route">{hours} hours for an experienced developer · {topics} topics · {covered} of them are covered by {distinct} written lessons today; the rest are outlines marked as such.</PageHead>
       <div className="wrap" style={{ marginTop: 16 }}><LearningMap modules={modules} /></div>
       <div className="wrap" style={{ marginTop: 40 }}>
         <ul className="idx">{modules.map((m) => { const c = m.topics.filter((t) => t.lesson).length; return (

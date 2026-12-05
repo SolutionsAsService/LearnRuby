@@ -17,7 +17,7 @@ export function CodeLab({ labs }: { labs: Lab[] }) {
         <h3>{l.concept}</h3>
         <p><b>Objective.</b> {l.objective}</p>
         <ol>{l.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-        <p className="muted" style={{ fontSize: 15, marginTop: 14 }}>The output shown first was recorded from a real Ruby run when the site was built. Run executes your edit in a sandboxed WebAssembly Ruby inside this page.</p>
+        <p className="muted" style={{ fontSize: 15, marginTop: 14 }}>The output shown first was recorded from Ruby 3.3.6 when the site was built. Run executes your edit in a sandboxed WebAssembly Ruby 3.3.3 inside this page (no threads), so output can differ in rare cases.</p>
       </div>
       <RubyEditor initial={l.code} initialOutput={l.output} label="ruby 3.3" />
     </div>

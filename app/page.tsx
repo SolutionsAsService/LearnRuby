@@ -9,7 +9,7 @@ import { modules, projects, stack, totals } from '../lib/data';
 import lab from '../src/generated/lab.json';
 
 const FRAGS = [['def learn(skill)\n  @skills << skill\nend', '-7%', '-2%'], ['users.where(active: true)\n     .order(:name)', '66%', '-5%']];
-const SHORT = ['Foundations', 'Programming', 'Advanced', 'Tooling', 'Rails', 'Production', 'Backend', 'Our stack'];
+const SHORT = ['Foundations', 'Programming', 'Advanced', 'Tooling', 'Rails', 'Production Rails', 'Architecture', 'Our stack'];
 
 export default function Home() {
   const t = totals();
